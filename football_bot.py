@@ -50,7 +50,7 @@ except ImportError:
 # SETTINGS
 # =============================================================================
 
-MODEL_VERSION = "v4-2026-11"
+MODEL_VERSION = "v5-2026-11"
 
 TARGET_COMPETITIONS = [
     "PL",   # Premier League
@@ -82,7 +82,7 @@ ODDS_REGIONS = "eu,uk"
 # --- Model parameters (check them with --backtest) ---
 HISTORY_DAYS = 365
 HALF_LIFE_DAYS = 180      # how fast old matches lose weight
-RIDGE = 3.0               # shrinks teams with little data toward the league average
+RIDGE = 1.0               # shrinks teams with little data toward the league average (backtest: 1.0 beat 3.0 and 8.0)
 MAX_GOALS = 7
 DISPERSION = 0.2
 RHO = -0.11
@@ -99,6 +99,7 @@ MAX_ODDS = 5.0            # long shots are where model errors hide
 MAX_PICKS_PER_RUN = 5     # only the strongest few are sent each run; the rest wait for a later run
 SUSPECT_EDGE = 0.12       # raw model-vs-market gaps above this are flagged
 MAX_RAW_GAP = 0.15        # raw gaps above this are skipped: the biggest disagreements were mostly model errors
+ALLOW_GOALS_PICKS = False # over/under picks off: in the backtest the model's totals were worse than the plain base rate
 
 # --- Fallback when no odds are available (informational only, NOT value) ---
 ALERT_WITHOUT_ODDS = False
@@ -108,7 +109,7 @@ THRESHOLD_PICKS = {"1X": 0.68, "X2": 0.68, "OVER_1.5": 0.65, "UNDER_3.5": 0.82}
 ROLLING_WINDOW = 20
 BACKTEST_DAYS = 150
 BACKTEST_GRID_HALF_LIFE = [90, 180, 365]
-BACKTEST_GRID_RIDGE = [1.0, 3.0, 8.0]
+BACKTEST_GRID_RIDGE = [0.3, 1.0, 3.0]
 
 # Format: "Team Name": {"att_mult": 0.85, "def_mult": 1.10}
 INJURY_OVERRIDES = {}
@@ -691,6 +692,8 @@ def select_value_picks(probs, prices):
     for key, info in prices.items():
         if key not in probs:
             continue
+        if pick_family(key) == "goals" and not ALLOW_GOALS_PICKS:
+            continue
         raw_p = probs[key]
         market_p = info["mkt_prob"]
         blended = W_MODEL * raw_p + (1.0 - W_MODEL) * market_p
@@ -1024,10 +1027,13 @@ def evaluate_config(histories, all_history, cutoff, half_life, ridge):
         "home_pairs": [], "x2_pairs": [], "over_pairs": [],
     }
     for code, history in histories.items():
-        train = [m for m in history if m["_kickoff"] < cutoff]
-        test = [m for m in history if m["_kickoff"] >= cutoff]
-        if len(train) < 50 or not test:
+        # Use whatever history the API gives: first half = training, second half = test
+        ordered = sorted(history, key=lambda m: m["_kickoff"])
+        if len(ordered) < 100:
             continue
+        split = len(ordered) // 2
+        train, test = ordered[:split], ordered[split:]
+        cutoff = test[0]["_kickoff"]
 
         total = len(train)
         base = [
@@ -1073,8 +1079,14 @@ def evaluate_config(histories, all_history, cutoff, half_life, ridge):
 
 def run_backtest(histories, all_history):
     """Try a small grid of settings on recent past matches (no look-ahead, no odds)."""
-    cutoff = datetime.now(timezone.utc) - timedelta(days=BACKTEST_DAYS)
-    print(f"\nBACKTEST ({MODEL_VERSION}), last {BACKTEST_DAYS} days, strengths refitted weekly")
+    cutoff = None  # each competition is split in half by date inside evaluate_config
+    print("DATA AVAILABLE (finished matches the API returned):")
+    for code, h in histories.items():
+        if h:
+            print(f"  {code}: {len(h)} matches, {h[0]['_kickoff']:%Y-%m-%d} to {h[-1]['_kickoff']:%Y-%m-%d}")
+        else:
+            print(f"  {code}: none")
+    print(f"\nBACKTEST ({MODEL_VERSION}): second half of each league's matches, strengths refitted weekly")
     print(f"{'half-life':>10}{'ridge':>8}{'n':>6}{'1X2 LL':>10}{'Brier':>9}{'O2.5 LL':>10}")
 
     results = []
@@ -1087,7 +1099,7 @@ def run_backtest(histories, all_history):
             print(f"{half_life:>10}{ridge:>8}{s['n']:>6}{s['ll'] / s['n']:>10.4f}{s['br'] / s['n']:>9.4f}{s['ou_ll'] / s['n']:>10.4f}")
 
     if not results:
-        print("No reliable matches to backtest.")
+        print("No reliable matches to backtest (a league needs at least 100 finished matches).")
         return
 
     best_half, best_ridge, best = min(results, key=lambda r: r[2]["ll"])
@@ -1098,6 +1110,12 @@ def run_backtest(histories, all_history):
     print(f"{'1X2 Brier':<22}{best['br'] / n:>10.4f}{best['base_br'] / n:>12.4f}")
     print(f"{'Over 2.5 log loss':<22}{best['ou_ll'] / n:>10.4f}{best['ou_base_ll'] / n:>12.4f}")
     print(f"{'1X2 accuracy':<22}{best['correct'] / n:>10.1%}")
+    avg_over_pred = sum(p for p, _ in best["over_pairs"]) / n
+    avg_over_act = sum(1 for _, y in best["over_pairs"] if y) / n
+    avg_home_pred = sum(p for p, _ in best["home_pairs"]) / n
+    avg_home_act = sum(1 for _, y in best["home_pairs"] if y) / n
+    print(f"{'Avg predicted over 2.5':<22}{avg_over_pred:>10.1%}  actual {avg_over_act:.1%}")
+    print(f"{'Avg predicted home win':<22}{avg_home_pred:>10.1%}  actual {avg_home_act:.1%}")
     calibration_table(best["home_pairs"], "home win")
     calibration_table(best["x2_pairs"], "X2 (draw or away)")
     calibration_table(best["over_pairs"], "over 2.5 goals")
