@@ -98,6 +98,7 @@ MIN_EV = 0.03             # expected value per 1 unit staked (when we have a pri
 MAX_ODDS = 5.0            # long shots are where model errors hide
 MAX_PICKS_PER_RUN = 5     # only the strongest few are sent each run; the rest wait for a later run
 SUSPECT_EDGE = 0.12       # raw model-vs-market gaps above this are flagged
+MAX_RAW_GAP = 0.15        # raw gaps above this are skipped: the biggest disagreements were mostly model errors
 
 # --- Fallback when no odds are available (informational only, NOT value) ---
 ALERT_WITHOUT_ODDS = False
@@ -693,6 +694,8 @@ def select_value_picks(probs, prices):
         raw_p = probs[key]
         market_p = info["mkt_prob"]
         blended = W_MODEL * raw_p + (1.0 - W_MODEL) * market_p
+        if raw_p - market_p > MAX_RAW_GAP:
+            continue
         odds = info.get("best_odds")
         edge = blended - market_p
         if edge < MIN_EDGE:
@@ -1172,6 +1175,30 @@ def run_report():
 # MAIN
 # =============================================================================
 
+def send_long_telegram(text, chunk_size=3500):
+    """Send long plain text to Telegram in monospace chunks."""
+    lines, chunk = text.splitlines(), ""
+    for line in lines + [None]:
+        if line is None or len(chunk) + len(line) + 1 > chunk_size:
+            if chunk.strip():
+                send_telegram_message(f"<pre>{esc(chunk)}</pre>")
+            chunk = ""
+        if line is not None:
+            chunk += line + "\n"
+
+
+def run_and_send(func, *args):
+    """Run a report-style function, print its output, and also send it to Telegram."""
+    import contextlib
+    import io
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        func(*args)
+    text = buffer.getvalue()
+    print(text)
+    send_long_telegram(text)
+
+
 def build_histories():
     print("Fetching competition histories...")
     histories = {code: fetch_competition_history(code) for code in TARGET_COMPETITIONS}
@@ -1182,7 +1209,7 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
 
     if mode == "--report":
-        run_report()
+        run_and_send(run_report)
         return
 
     if not FOOTBALL_DATA_API_KEY:
@@ -1191,7 +1218,7 @@ def main():
 
     if mode == "--backtest":
         histories, all_history = build_histories()
-        run_backtest(histories, all_history)
+        run_and_send(run_backtest, histories, all_history)
         return
 
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
