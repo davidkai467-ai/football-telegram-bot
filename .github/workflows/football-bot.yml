@@ -2,14 +2,14 @@ name: Football bot
 
 on:
   schedule:
-    - cron: "0 */12 * * *"      # every 6 hours (UTC)
+    - cron: "0 */6 * * *"      # every 6 hours (UTC)
   workflow_dispatch:
     inputs:
       mode:
         description: "Run mode"
         type: choice
         default: "run"
-        options: [run, backtest, report]
+        options: [run, backtest, report, oddscheck]
 
 permissions:
   contents: write              # lets the job commit the log files
@@ -41,6 +41,7 @@ jobs:
           case "${{ github.event.inputs.mode }}" in
             backtest) python football_bot.py --backtest ;;
             report)   python football_bot.py --report ;;
+            oddscheck) python football_bot.py --oddscheck ;;
             *)        python football_bot.py ;;
           esac
 
