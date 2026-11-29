@@ -1068,7 +1068,7 @@
   },
   "560661": {
     "timestamp": "2026-11-25T01:48:10.907139+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Crystal Palace FC",
     "away": "Hull City AFC",
     "league": "Premier League",
@@ -1083,7 +1083,8 @@
         "edge": 0.08840065899910954,
         "raw_edge": 0.25257331142602735,
         "ev": null,
-        "min_odds": 1.7825228988623
+        "min_odds": 1.7825228988623,
+        "won": true
       },
       {
         "key": "UNDER_2.5",
@@ -1094,10 +1095,13 @@
         "edge": 0.039617386984837466,
         "raw_edge": 0.11319253424239278,
         "ev": 0.07049202785439945,
-        "min_odds": 2.107161885662173
+        "min_odds": 2.107161885662173,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "2-3",
+    "verified_at": "2026-11-29T19:45:25.088371+00:00"
   },
   "559614": {
     "timestamp": "2026-11-25T01:48:11.208768+00:00",
@@ -1259,7 +1263,7 @@
   },
   "560660": {
     "timestamp": "2026-11-25T16:32:05.108721+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Sunderland AFC",
     "away": "Tottenham Hotspur FC",
     "league": "Premier League",
@@ -1274,7 +1278,8 @@
         "edge": 0.05368693098619759,
         "raw_edge": 0.1533912313891359,
         "ev": null,
-        "min_odds": 1.7365373199882723
+        "min_odds": 1.7365373199882723,
+        "won": false
       },
       {
         "key": "UNDER_2.5",
@@ -1285,14 +1290,17 @@
         "edge": 0.05251144173726441,
         "raw_edge": 0.15003269067789837,
         "ev": 0.08028074479213587,
-        "min_odds": 1.8211006809887567
+        "min_odds": 1.8211006809887567,
+        "won": true
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "0-2",
+    "verified_at": "2026-11-29T19:45:25.501906+00:00"
   },
   "560657": {
     "timestamp": "2026-11-25T16:32:05.676492+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Fulham FC",
     "away": "AFC Bournemouth",
     "league": "Premier League",
@@ -1307,14 +1315,17 @@
         "edge": 0.05139953370178785,
         "raw_edge": 0.14685581057653685,
         "ev": 0.09133735677336308,
-        "min_odds": 2.019723769483082
+        "min_odds": 2.019723769483082,
+        "won": false
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "1-2",
+    "verified_at": "2026-11-29T19:45:25.800720+00:00"
   },
   "564766": {
     "timestamp": "2026-11-25T16:32:06.224754+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "RC Deportivo La Coruña",
     "away": "FC Barcelona",
     "league": "Primera Division",
@@ -1329,7 +1340,8 @@
         "edge": 0.050447387133563615,
         "raw_edge": 0.1441353918101817,
         "ev": null,
-        "min_odds": 3.5262826114511117
+        "min_odds": 3.5262826114511117,
+        "won": false
       },
       {
         "key": "UNDER_3.5",
@@ -1340,10 +1352,13 @@
         "edge": 0.04352625851193881,
         "raw_edge": 0.12436073860553931,
         "ev": 0.06969569707813439,
-        "min_odds": 2.1953907138400544
+        "min_odds": 2.1953907138400544,
+        "won": false
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "1-5",
+    "verified_at": "2026-11-29T19:45:26.108028+00:00"
   },
   "558518": {
     "timestamp": "2026-11-26T01:22:29.602401+00:00",
@@ -1397,7 +1412,7 @@
   },
   "560656": {
     "timestamp": "2026-11-26T01:22:30.313750+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Everton FC",
     "away": "Liverpool FC",
     "league": "Premier League",
@@ -1412,7 +1427,8 @@
         "edge": 0.05290332099585149,
         "raw_edge": 0.15115234570243286,
         "ev": null,
-        "min_odds": 1.921527041002511
+        "min_odds": 1.921527041002511,
+        "won": true
       },
       {
         "key": "UNDER_2.5",
@@ -1423,10 +1439,13 @@
         "edge": 0.044080444525443796,
         "raw_edge": 0.1259441272155536,
         "ev": 0.09818256209350862,
-        "min_odds": 2.1572005254607958
+        "min_odds": 2.1572005254607958,
+        "won": true
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "1-1",
+    "verified_at": "2026-11-29T19:45:26.427019+00:00"
   },
   "558511": {
     "timestamp": "2026-11-26T01:22:30.605335+00:00",
@@ -1452,7 +1471,7 @@
   },
   "558512": {
     "timestamp": "2026-11-26T01:22:30.888757+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "AS Roma",
     "away": "AC Monza",
     "league": "Serie A",
@@ -1467,10 +1486,13 @@
         "edge": 0.04965975550704871,
         "raw_edge": 0.1418850157344248,
         "ev": null,
-        "min_odds": 3.956362307269388
+        "min_odds": 3.956362307269388,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "4-0",
+    "verified_at": "2026-11-29T19:45:26.875235+00:00"
   },
   "565870": {
     "timestamp": "2026-11-26T16:06:12.899923+00:00",
@@ -1499,7 +1521,7 @@
   },
   "564758": {
     "timestamp": "2026-11-26T16:06:13.211958+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "RC Celta de Vigo",
     "away": "Villarreal CF",
     "league": "Primera Division",
@@ -1514,7 +1536,8 @@
         "edge": 0.047181026899443035,
         "raw_edge": 0.1348029339984087,
         "ev": 0.11922663251160825,
-        "min_odds": 2.024612294040008
+        "min_odds": 2.024612294040008,
+        "won": false
       },
       {
         "key": "1X",
@@ -1525,10 +1548,13 @@
         "edge": 0.03513302324086265,
         "raw_edge": 0.10038006640246488,
         "ev": null,
-        "min_odds": 1.5716800015237162
+        "min_odds": 1.5716800015237162,
+        "won": false
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "1-2",
+    "verified_at": "2026-11-29T19:45:27.278739+00:00"
   },
   "561969": {
     "timestamp": "2026-11-26T16:06:13.497555+00:00",
@@ -1869,7 +1895,7 @@
   },
   "560654": {
     "timestamp": "2026-11-27T20:47:24.308376+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Arsenal FC",
     "away": "Manchester City FC",
     "league": "Premier League",
@@ -1884,10 +1910,13 @@
         "edge": 0.03784685116374764,
         "raw_edge": 0.10813386046785023,
         "ev": 0.07846343569122816,
-        "min_odds": 2.1106881556360166
+        "min_odds": 2.1106881556360166,
+        "won": false
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "2-2",
+    "verified_at": "2026-11-29T19:46:28.323149+00:00"
   },
   "559617": {
     "timestamp": "2026-11-27T20:47:24.683484+00:00",
