@@ -86,6 +86,7 @@ RIDGE = 1.0               # shrinks teams with little data toward the league ave
 MAX_GOALS = 7
 DISPERSION = 0.2
 RHO = -0.11
+GOAL_SCALE = 1.0          # multiplies both teams' expected goals (backtest checks whether goals run low)
 
 # --- Data quality gates: below these the match is logged but never alerted ---
 MIN_LEAGUE_MATCHES = 20   # finished matches in the competition before kickoff
@@ -108,8 +109,10 @@ THRESHOLD_PICKS = {"1X": 0.68, "X2": 0.68, "OVER_1.5": 0.65, "UNDER_3.5": 0.82}
 # --- Reporting / backtest ---
 ROLLING_WINDOW = 20
 BACKTEST_DAYS = 150
-BACKTEST_GRID_HALF_LIFE = [90, 180, 365]
-BACKTEST_GRID_RIDGE = [0.3, 1.0, 3.0]
+BACKTEST_GRID_HALF_LIFE = [180]   # earlier backtests: half-life and ridge made almost no difference
+BACKTEST_GRID_RIDGE = [1.0]
+# (dispersion, rho, goal scale) combinations tested by --backtest
+BACKTEST_SHAPES = [(d, r, g) for d in (0.005, 0.1, 0.2) for r in (0.0, -0.11) for g in (1.0, 1.08)]
 
 # Format: "Team Name": {"att_mult": 0.85, "def_mult": 1.10}
 INJURY_OVERRIDES = {}
@@ -513,9 +516,16 @@ def market_probabilities(matrix):
     }
 
 
-def predict_match(fit, all_history, home_name, away_name, home_id, away_id, kickoff):
+def predict_match(fit, all_history, home_name, away_name, home_id, away_id, kickoff,
+                  dispersion=None, rho=None, scale=None):
+    dispersion = DISPERSION if dispersion is None else dispersion
+    rho = RHO if rho is None else rho
+    scale = GOAL_SCALE if scale is None else scale
+
     rates = estimate_goal_rates(fit, home_name, away_name, home_id, away_id, kickoff, all_history)
-    matrix = build_score_matrix(rates["home_xg"], rates["away_xg"])
+    rates["home_xg"] = round(min(4.0, rates["home_xg"] * scale), 2)
+    rates["away_xg"] = round(min(4.0, rates["away_xg"] * scale), 2)
+    matrix = build_score_matrix(rates["home_xg"], rates["away_xg"], dispersion, rho)
     rates["probs"] = market_probabilities(matrix)
     rates["reliable"] = (
         rates["method"] != "fallback"
@@ -1019,15 +1029,21 @@ def outcome_index(hg, ag):
     return 0 if hg > ag else (1 if hg == ag else 2)
 
 
-def evaluate_config(histories, all_history, cutoff, half_life, ridge):
-    """Replay one parameter setting. Strengths are refitted weekly using only earlier matches."""
-    stats = {
+def new_backtest_stats():
+    return {
         "n": 0, "ll": 0.0, "br": 0.0, "base_ll": 0.0, "base_br": 0.0,
         "ou_ll": 0.0, "ou_base_ll": 0.0, "correct": 0,
         "home_pairs": [], "x2_pairs": [], "over_pairs": [],
     }
+
+
+def evaluate_config(histories, all_history, half_life, ridge, shapes):
+    """
+    Replay the model on the second half of each league's matches. Strengths are refitted weekly
+    using only earlier matches. Each (dispersion, rho, goal scale) shape reuses the same fit.
+    """
+    stats = {shape: new_backtest_stats() for shape in shapes}
     for code, history in histories.items():
-        # Use whatever history the API gives: first half = training, second half = test
         ordered = sorted(history, key=lambda m: m["_kickoff"])
         if len(ordered) < 100:
             continue
@@ -1049,37 +1065,40 @@ def evaluate_config(histories, all_history, cutoff, half_life, ridge):
             if week not in fit_cache:
                 as_of = cutoff + timedelta(days=7 * week)
                 fit_cache[week] = fit_strengths(history, as_of, half_life, ridge)
-            pred = predict_match(
-                fit_cache[week], all_history,
-                m["homeTeam"].get("name", ""), m["awayTeam"].get("name", ""),
-                m["homeTeam"]["id"], m["awayTeam"]["id"], m["_kickoff"],
-            )
-            if not pred["reliable"]:
-                continue
+            fit = fit_cache[week]
 
-            probs = pred["probs"]
-            vec = [probs["HOME"], probs["DRAW"], probs["AWAY"]]
             hg, ag = m["_home_goals"], m["_away_goals"]
             idx = outcome_index(hg, ag)
             over = hg + ag >= 3
+            names_ids = (
+                m["homeTeam"].get("name", ""), m["awayTeam"].get("name", ""),
+                m["homeTeam"]["id"], m["awayTeam"]["id"], m["_kickoff"],
+            )
 
-            stats["ll"] += log_loss_multiclass(vec, idx)
-            stats["base_ll"] += log_loss_multiclass(base, idx)
-            stats["br"] += brier_multiclass(vec, idx)
-            stats["base_br"] += brier_multiclass(base, idx)
-            stats["correct"] += int(vec.index(max(vec)) == idx)
-            stats["ou_ll"] += log_loss_binary(probs["OVER_2.5"], over)
-            stats["ou_base_ll"] += log_loss_binary(base_over, over)
-            stats["home_pairs"].append((probs["HOME"], idx == 0))
-            stats["x2_pairs"].append((probs["X2"], hg <= ag))
-            stats["over_pairs"].append((probs["OVER_2.5"], over))
-            stats["n"] += 1
+            for shape in shapes:
+                dispersion, rho, scale = shape
+                pred = predict_match(fit, all_history, *names_ids, dispersion=dispersion, rho=rho, scale=scale)
+                if not pred["reliable"]:
+                    break  # reliability does not depend on the shape
+                probs = pred["probs"]
+                vec = [probs["HOME"], probs["DRAW"], probs["AWAY"]]
+                st = stats[shape]
+                st["ll"] += log_loss_multiclass(vec, idx)
+                st["base_ll"] += log_loss_multiclass(base, idx)
+                st["br"] += brier_multiclass(vec, idx)
+                st["base_br"] += brier_multiclass(base, idx)
+                st["correct"] += int(vec.index(max(vec)) == idx)
+                st["ou_ll"] += log_loss_binary(probs["OVER_2.5"], over)
+                st["ou_base_ll"] += log_loss_binary(base_over, over)
+                st["home_pairs"].append((probs["HOME"], idx == 0))
+                st["x2_pairs"].append((probs["X2"], hg <= ag))
+                st["over_pairs"].append((probs["OVER_2.5"], over))
+                st["n"] += 1
     return stats
 
 
 def run_backtest(histories, all_history):
-    """Try a small grid of settings on recent past matches (no look-ahead, no odds)."""
-    cutoff = None  # each competition is split in half by date inside evaluate_config
+    """Test goal-distribution settings on past matches (no look-ahead, no odds)."""
     print("DATA AVAILABLE (finished matches the API returned):")
     for code, h in histories.items():
         if h:
@@ -1087,43 +1106,45 @@ def run_backtest(histories, all_history):
         else:
             print(f"  {code}: none")
     print(f"\nBACKTEST ({MODEL_VERSION}): second half of each league's matches, strengths refitted weekly")
-    print(f"{'half-life':>10}{'ridge':>8}{'n':>6}{'1X2 LL':>10}{'Brier':>9}{'O2.5 LL':>10}")
 
-    results = []
+    rows = []
     for half_life in BACKTEST_GRID_HALF_LIFE:
         for ridge in BACKTEST_GRID_RIDGE:
-            s = evaluate_config(histories, all_history, cutoff, half_life, ridge)
-            if s["n"] == 0:
-                continue
-            results.append((half_life, ridge, s))
-            print(f"{half_life:>10}{ridge:>8}{s['n']:>6}{s['ll'] / s['n']:>10.4f}{s['br'] / s['n']:>9.4f}{s['ou_ll'] / s['n']:>10.4f}")
+            results = evaluate_config(histories, all_history, half_life, ridge, BACKTEST_SHAPES)
+            for shape, st in results.items():
+                if st["n"]:
+                    rows.append((half_life, ridge, shape, st))
 
-    if not results:
+    if not rows:
         print("No reliable matches to backtest (a league needs at least 100 finished matches).")
         return
 
-    best_half, best_ridge, best = min(results, key=lambda r: r[2]["ll"])
-    n = best["n"]
-    print(f"\nBest 1X2 log loss: half-life {best_half}, ridge {best_ridge} (current: {HALF_LIFE_DAYS}, {RIDGE})")
+    n = rows[0][3]["n"]
+    sample = rows[0][3]
+    act_over = sum(1 for _, y in sample["over_pairs"] if y) / n
+    act_home = sum(1 for _, y in sample["home_pairs"] if y) / n
+    print(f"half-life {BACKTEST_GRID_HALF_LIFE[0]}, ridge {BACKTEST_GRID_RIDGE[0]}, {n} matches")
+    print(f"Actual over 2.5: {act_over:.1%} | actual home win: {act_home:.1%}")
+    print(f"{'disp':>7}{'rho':>7}{'scale':>7}{'1X2 LL':>9}{'Brier':>8}{'O2.5 LL':>9}{'pred O2.5':>11}{'pred home':>11}")
+    for half_life, ridge, (disp, rho, scale), st in rows:
+        pred_over = sum(p for p, _ in st["over_pairs"]) / st["n"]
+        pred_home = sum(p for p, _ in st["home_pairs"]) / st["n"]
+        print(f"{disp:>7}{rho:>7}{scale:>7}{st['ll'] / st['n']:>9.4f}{st['br'] / st['n']:>8.4f}"
+              f"{st['ou_ll'] / st['n']:>9.4f}{pred_over:>10.1%}{pred_home:>11.1%}")
+
+    best_hl, best_rg, best_shape, best = min(rows, key=lambda r: r[3]["ll"])
+    print(f"\nBest 1X2 log loss: dispersion {best_shape[0]}, rho {best_shape[1]}, scale {best_shape[2]}")
+    print(f"(current live settings: dispersion {DISPERSION}, rho {RHO}, scale {GOAL_SCALE})")
     print(f"{'':<22}{'model':>10}{'baseline':>12}")
     print(f"{'1X2 log loss':<22}{best['ll'] / n:>10.4f}{best['base_ll'] / n:>12.4f}")
-    print(f"{'1X2 Brier':<22}{best['br'] / n:>10.4f}{best['base_br'] / n:>12.4f}")
     print(f"{'Over 2.5 log loss':<22}{best['ou_ll'] / n:>10.4f}{best['ou_base_ll'] / n:>12.4f}")
     print(f"{'1X2 accuracy':<22}{best['correct'] / n:>10.1%}")
-    avg_over_pred = sum(p for p, _ in best["over_pairs"]) / n
-    avg_over_act = sum(1 for _, y in best["over_pairs"] if y) / n
-    avg_home_pred = sum(p for p, _ in best["home_pairs"]) / n
-    avg_home_act = sum(1 for _, y in best["home_pairs"] if y) / n
-    print(f"{'Avg predicted over 2.5':<22}{avg_over_pred:>10.1%}  actual {avg_over_act:.1%}")
-    print(f"{'Avg predicted home win':<22}{avg_home_pred:>10.1%}  actual {avg_home_act:.1%}")
-    calibration_table(best["home_pairs"], "home win")
-    calibration_table(best["x2_pairs"], "X2 (draw or away)")
-    calibration_table(best["over_pairs"], "over 2.5 goals")
+    calibration_table(best["home_pairs"], "home win (best shape)")
+    calibration_table(best["x2_pairs"], "X2 (best shape)")
+    calibration_table(best["over_pairs"], "over 2.5 goals (best shape)")
     print(
-        "\nBaseline = league home/draw/away rates from before the test window.\n"
-        "Bookmaker 1X2 log loss is usually about 0.96 to 0.99.\n"
-        "The best row is picked on the same data it is scored on, so only change the\n"
-        "settings if it beats the current ones clearly (about 0.005 log loss or more)."
+        "\nBookmaker 1X2 log loss is usually about 0.96 to 0.99.\n"
+        "Only change a setting if it beats the current ones clearly (about 0.005 log loss or more)."
     )
 
 
