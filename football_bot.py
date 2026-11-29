@@ -19,6 +19,7 @@ Usage:
   python football_bot.py              # normal run (log, alert, verify)
   python football_bot.py --backtest   # replay model on recent past matches
   python football_bot.py --report     # live results from the logs
+  python football_bot.py --oddscheck  # model vs real closing odds on past matches
 
 Environment variables:
   FOOTBALL_DATA_API_KEY   required (football-data.org)
@@ -30,6 +31,7 @@ Environment variables:
 import csv
 import difflib
 import html
+import io
 import json
 import math
 import os
@@ -1211,6 +1213,188 @@ def run_report():
 
 
 # =============================================================================
+# ODDS CHECK: the model against real historical bookmaker odds (football-data.co.uk)
+# =============================================================================
+
+ODDS_CSV_LEAGUES = {"PL": "E0", "ELC": "E1", "PD": "SP1", "SA": "I1", "BL1": "D1", "FL1": "F1"}
+ODDS_CSV_SEASONS = ["2526", "2627"]
+# Column groups tried in order: (home, draw, away). "C" = closing odds.
+MARKET_ODDS_COLUMNS = [
+    ("AvgCH", "AvgCD", "AvgCA"),
+    ("PSCH", "PSCD", "PSCA"),
+    ("B365CH", "B365CD", "B365CA"),
+]
+BEST_ODDS_COLUMNS = [("MaxCH", "MaxCD", "MaxCA"), ("PSCH", "PSCD", "PSCA"), ("B365CH", "B365CD", "B365CA")]
+
+
+def parse_csv_date(text):
+    for fmt in ("%d/%m/%Y", "%d/%m/%y"):
+        try:
+            return datetime.strptime((text or "").strip(), fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def read_odds_triplet(row, column_groups):
+    for cols in column_groups:
+        try:
+            values = [float(row.get(c) or 0) for c in cols]
+        except ValueError:
+            continue
+        if all(v > 1.0 for v in values):
+            return values
+    return None
+
+
+def fetch_historical_odds(code):
+    rows = []
+    league_file = ODDS_CSV_LEAGUES.get(code)
+    if not league_file:
+        return rows
+    for season in ODDS_CSV_SEASONS:
+        url = f"https://www.football-data.co.uk/mmz4281/{season}/{league_file}.csv"
+        try:
+            res = requests.get(url, timeout=30)
+            if res.status_code != 200:
+                print(f"  {code} {season}: HTTP {res.status_code}")
+                continue
+            text = res.content.decode("utf-8-sig", errors="replace")
+            rows.extend(csv.DictReader(io.StringIO(text)))
+        except Exception as exc:
+            print(f"  {code} {season}: {exc}")
+    return rows
+
+
+def collect_test_predictions(histories, all_history):
+    """Predictions for the second half of each league, made with the live settings and no look-ahead."""
+    out = []
+    for code, history in histories.items():
+        ordered = sorted(history, key=lambda m: m["_kickoff"])
+        if len(ordered) < 100:
+            continue
+        test = ordered[len(ordered) // 2:]
+        cutoff = test[0]["_kickoff"]
+        fit_cache = {}
+        for m in test:
+            week = int((m["_kickoff"] - cutoff).total_seconds() // (7 * 86400))
+            if week not in fit_cache:
+                fit_cache[week] = fit_strengths(history, cutoff + timedelta(days=7 * week))
+            pred = predict_match(
+                fit_cache[week], all_history,
+                m["homeTeam"].get("name", ""), m["awayTeam"].get("name", ""),
+                m["homeTeam"]["id"], m["awayTeam"]["id"], m["_kickoff"],
+            )
+            if pred["reliable"]:
+                out.append((code, m, pred["probs"]))
+    return out
+
+
+def match_odds_row(rows_by_date, match):
+    day = match["_kickoff"].date()
+    home, away = match["homeTeam"].get("name", ""), match["awayTeam"].get("name", "")
+    best_row, best_score = None, 0.0
+    for offset in (-1, 0, 1):
+        for row in rows_by_date.get(day + timedelta(days=offset), []):
+            sim_h = name_similarity(home, row.get("HomeTeam", ""))
+            sim_a = name_similarity(away, row.get("AwayTeam", ""))
+            score = (sim_h + sim_a) / 2.0
+            if min(sim_h, sim_a) >= 0.45 and score > best_score:
+                best_row, best_score = row, score
+    return best_row if best_score >= 0.65 else None
+
+
+def run_oddscheck(histories, all_history):
+    """Compare the model with real closing odds on past matches, and replay the bot's pick rule."""
+    print("ODDS CHECK: model vs real closing odds from football-data.co.uk")
+    predictions = collect_test_predictions(histories, all_history)
+    if not predictions:
+        print("No predictions to check.")
+        return
+
+    odds_rows = {}
+    for code in sorted({c for c, _, _ in predictions}):
+        rows = fetch_historical_odds(code)
+        by_date = {}
+        for row in rows:
+            d = parse_csv_date(row.get("Date"))
+            if d:
+                by_date.setdefault(d, []).append(row)
+        odds_rows[code] = by_date
+        print(f"  {code}: {len(rows)} odds rows downloaded")
+
+    samples = []
+    for code, m, probs in predictions:
+        row = match_odds_row(odds_rows.get(code, {}), m)
+        if not row:
+            continue
+        market = read_odds_triplet(row, MARKET_ODDS_COLUMNS)
+        best = read_odds_triplet(row, BEST_ODDS_COLUMNS)
+        if not market or not best:
+            continue
+        samples.append((m, probs, remove_vig(market), best))
+
+    total = len(predictions)
+    n = len(samples)
+    print(f"Matched {n} of {total} test matches with closing odds")
+    if n < 50:
+        print("Too few matches to say anything (team names or columns may not match).")
+        return
+
+    model_ll = market_ll = 0.0
+    blend_ll = {w: 0.0 for w in (0.0, 0.25, 0.35, 0.5, 0.75, 1.0)}
+    for m, probs, mkt, best in samples:
+        idx = outcome_index(m["_home_goals"], m["_away_goals"])
+        vec = [probs["HOME"], probs["DRAW"], probs["AWAY"]]
+        model_ll += log_loss_multiclass(vec, idx)
+        market_ll += log_loss_multiclass(mkt, idx)
+        for w in blend_ll:
+            blend_ll[w] += log_loss_multiclass([w * a + (1 - w) * b for a, b in zip(vec, mkt)], idx)
+
+    print(f"\n1X2 log loss (lower is better): model {model_ll / n:.4f} | market {market_ll / n:.4f}")
+    print(f"Gap to the market: {(model_ll - market_ll) / n:+.4f}")
+    print("Blend, w = weight on the model:")
+    for w, value in blend_ll.items():
+        print(f"  w = {w:.2f}: {value / n:.4f}")
+
+    # Replay the bot's pick rule on these matches, using the best closing price available
+    priced, unpriced = [], []
+    for m, probs, mkt, best in samples:
+        hg, ag = m["_home_goals"], m["_away_goals"]
+        prices = {
+            "HOME": {"mkt_prob": mkt[0], "best_odds": best[0]},
+            "DRAW": {"mkt_prob": mkt[1], "best_odds": best[1]},
+            "AWAY": {"mkt_prob": mkt[2], "best_odds": best[2]},
+            "1X": {"mkt_prob": mkt[0] + mkt[1], "best_odds": None},
+            "X2": {"mkt_prob": mkt[1] + mkt[2], "best_odds": None},
+        }
+        for pick in select_value_picks(probs, prices):
+            won = evaluate_single_pick(pick["key"], hg, ag)
+            if pick["odds"] is not None:
+                priced.append((pick["odds"] - 1.0) if won else -1.0)
+            else:
+                unpriced.append((won, pick["mkt_prob"], pick["prob"]))
+
+    print("\nBOT PICK RULE REPLAYED ON THESE MATCHES (closing odds, best price across bookmakers)")
+    if priced:
+        mean = sum(priced) / len(priced)
+        sd = (sum((x - mean) ** 2 for x in priced) / max(1, len(priced) - 1)) ** 0.5
+        print(f"Priced picks (1X2): {len(priced)} | ROI {mean * 100:+.1f}% (± {sd / len(priced) ** 0.5 * 100:.1f}%, one standard error)")
+    else:
+        print("Priced picks (1X2): none passed the filters")
+    if unpriced:
+        hit = sum(1 for w, _, _ in unpriced if w) / len(unpriced)
+        mkt_p = sum(p for _, p, _ in unpriced) / len(unpriced)
+        blend_p = sum(b for _, _, b in unpriced) / len(unpriced)
+        print(f"Double-chance picks (no price): {len(unpriced)} | hit rate {hit:.1%} vs market {mkt_p:.1%}, blended {blend_p:.1%}")
+    print(
+        "\nIf the model's log loss is clearly above the market's and no blend weight beats w = 0,\n"
+        "the model adds nothing over the bookmakers on this data. Closing odds are the hardest\n"
+        "test, so a positive ROI with a standard error larger than the ROI is still just noise."
+    )
+
+
+# =============================================================================
 # MAIN
 # =============================================================================
 
@@ -1258,6 +1442,11 @@ def main():
     if mode == "--backtest":
         histories, all_history = build_histories()
         run_and_send(run_backtest, histories, all_history)
+        return
+
+    if mode == "--oddscheck":
+        histories, all_history = build_histories()
+        run_and_send(run_oddscheck, histories, all_history)
         return
 
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
