@@ -1101,7 +1101,7 @@
   },
   "559614": {
     "timestamp": "2026-11-25T01:48:11.208768+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Paris Saint-Germain FC",
     "away": "FC Lorient",
     "league": "Ligue 1",
@@ -1116,7 +1116,8 @@
         "edge": 0.07831223670747522,
         "raw_edge": 0.22374924773564353,
         "ev": null,
-        "min_odds": 3.4461857216039844
+        "min_odds": 3.4461857216039844,
+        "won": false
       },
       {
         "key": "UNDER_2.5",
@@ -1127,10 +1128,13 @@
         "edge": 0.07239584929759812,
         "raw_edge": 0.20684528370742328,
         "ev": 0.1616592847271512,
-        "min_odds": 2.509255543620647
+        "min_odds": 2.509255543620647,
+        "won": true
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "2-0",
+    "verified_at": "2026-11-29T05:56:53.177152+00:00"
   },
   "555103": {
     "timestamp": "2026-11-25T01:48:11.518756+00:00",
@@ -1156,7 +1160,7 @@
   },
   "560653": {
     "timestamp": "2026-11-25T01:48:11.999550+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Ipswich Town FC",
     "away": "Aston Villa FC",
     "league": "Premier League",
@@ -1171,14 +1175,17 @@
         "edge": 0.05565961554114718,
         "raw_edge": 0.15902747297470632,
         "ev": 0.24328327748112177,
-        "min_odds": 3.1895385965731475
+        "min_odds": 3.1895385965731475,
+        "won": false
       }
     ],
-    "best_pick": "HOME"
+    "best_pick": "HOME",
+    "score": "2-2",
+    "verified_at": "2026-11-29T05:56:53.781037+00:00"
   },
   "564762": {
     "timestamp": "2026-11-25T16:32:04.044913+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Real Madrid CF",
     "away": "Deportivo Alavés",
     "league": "Primera Division",
@@ -1193,7 +1200,8 @@
         "edge": 0.057834304185728796,
         "raw_edge": 0.16524086910208233,
         "ev": null,
-        "min_odds": 4.617184360585747
+        "min_odds": 4.617184360585747,
+        "won": true
       },
       {
         "key": "UNDER_2.5",
@@ -1204,10 +1212,13 @@
         "edge": 0.047077015230439334,
         "raw_edge": 0.13450575780125523,
         "ev": 0.12111776256625251,
-        "min_odds": 3.14204280550932
+        "min_odds": 3.14204280550932,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "1-2",
+    "verified_at": "2026-11-29T05:56:54.147595+00:00"
   },
   "564759": {
     "timestamp": "2026-11-25T16:32:04.536697+00:00",
@@ -1336,7 +1347,7 @@
   },
   "558518": {
     "timestamp": "2026-11-26T01:22:29.602401+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "FC Internazionale Milano",
     "away": "Genoa CFC",
     "league": "Serie A",
@@ -1351,10 +1362,13 @@
         "edge": 0.06141614104873211,
         "raw_edge": 0.17547468871066324,
         "ev": null,
-        "min_odds": 3.0027093548032884
+        "min_odds": 3.0027093548032884,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "4-0",
+    "verified_at": "2026-11-29T05:57:55.234399+00:00"
   },
   "565874": {
     "timestamp": "2026-11-26T01:22:30.026453+00:00",
@@ -1518,7 +1532,7 @@
   },
   "561969": {
     "timestamp": "2026-11-26T16:06:13.497555+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Blackburn Rovers FC",
     "away": "Charlton Athletic FC",
     "league": "Championship",
@@ -1533,10 +1547,13 @@
         "edge": 0.04644935186422017,
         "raw_edge": 0.13271243389777176,
         "ev": 0.06028433589366777,
-        "min_odds": 1.8554456888602886
+        "min_odds": 1.8554456888602886,
+        "won": true
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "1-0",
+    "verified_at": "2026-11-29T05:57:55.980805+00:00"
   },
   "564760": {
     "timestamp": "2026-11-26T16:06:13.804915+00:00",
@@ -1614,7 +1631,7 @@
   },
   "555101": {
     "timestamp": "2026-11-27T07:04:31.697572+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Botafogo FR",
     "away": "EC Bahia",
     "league": "Campeonato Brasileiro Série A",
@@ -1629,7 +1646,8 @@
         "edge": 0.04591642072444646,
         "raw_edge": 0.13118977349841843,
         "ev": 0.10233210929873904,
-        "min_odds": 2.3359566307454434
+        "min_odds": 2.3359566307454434,
+        "won": false
       },
       {
         "key": "X2",
@@ -1640,14 +1658,17 @@
         "edge": 0.03174774566494376,
         "raw_edge": 0.09070784475698224,
         "ev": null,
-        "min_odds": 1.7992120817027422
+        "min_odds": 1.7992120817027422,
+        "won": true
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "1-2",
+    "verified_at": "2026-11-29T05:57:56.279238+00:00"
   },
   "561973": {
     "timestamp": "2026-11-27T07:04:32.080657+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Preston North End FC",
     "away": "Norwich City FC",
     "league": "Championship",
@@ -1662,7 +1683,8 @@
         "edge": 0.04432152030415226,
         "raw_edge": 0.12663291515472086,
         "ev": 0.04634541950241666,
-        "min_odds": 2.3625085501645766
+        "min_odds": 2.3625085501645766,
+        "won": true
       },
       {
         "key": "1X",
@@ -1673,10 +1695,13 @@
         "edge": 0.03955111234179798,
         "raw_edge": 0.11300317811942279,
         "ev": null,
-        "min_odds": 2.133087012112593
+        "min_odds": 2.133087012112593,
+        "won": true
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "1-1",
+    "verified_at": "2026-11-29T05:57:56.623541+00:00"
   },
   "564763": {
     "timestamp": "2026-11-27T07:04:32.437256+00:00",
@@ -1702,7 +1727,7 @@
   },
   "560655": {
     "timestamp": "2026-11-27T07:04:32.813953+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Manchester United FC",
     "away": "Brentford FC",
     "league": "Premier League",
@@ -1717,10 +1742,13 @@
         "edge": 0.043205545232668396,
         "raw_edge": 0.12344441495048097,
         "ev": null,
-        "min_odds": 1.7377119209631762
+        "min_odds": 1.7377119209631762,
+        "won": true
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "0-4",
+    "verified_at": "2026-11-29T05:57:57.172341+00:00"
   },
   "558513": {
     "timestamp": "2026-11-27T07:04:33.182517+00:00",
@@ -1804,7 +1832,7 @@
   },
   "559620": {
     "timestamp": "2026-11-27T20:47:23.933782+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "OGC Nice",
     "away": "ES Troyes AC",
     "league": "Ligue 1",
@@ -1819,7 +1847,8 @@
         "edge": 0.03853117154023167,
         "raw_edge": 0.1100890615435191,
         "ev": 0.06946487075922758,
-        "min_odds": 2.1669715980056226
+        "min_odds": 2.1669715980056226,
+        "won": false
       },
       {
         "key": "X2",
@@ -1830,10 +1859,13 @@
         "edge": 0.037103287275649655,
         "raw_edge": 0.1060093922161418,
         "ev": null,
-        "min_odds": 2.191258234909922
+        "min_odds": 2.191258234909922,
+        "won": false
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "4-1",
+    "verified_at": "2026-11-29T05:57:57.710398+00:00"
   },
   "560654": {
     "timestamp": "2026-11-27T20:47:24.308376+00:00",
@@ -1859,7 +1891,7 @@
   },
   "559617": {
     "timestamp": "2026-11-27T20:47:24.683484+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Le Mans FC",
     "away": "Lille OSC",
     "league": "Ligue 1",
@@ -1874,7 +1906,8 @@
         "edge": 0.037768725487257626,
         "raw_edge": 0.10791064424930752,
         "ev": null,
-        "min_odds": 1.79299244257426
+        "min_odds": 1.79299244257426,
+        "won": true
       },
       {
         "key": "UNDER_2.5",
@@ -1885,10 +1918,13 @@
         "edge": 0.030070572666600404,
         "raw_edge": 0.08591592190457253,
         "ev": 0.04614467638678277,
-        "min_odds": 1.8116041144000459
+        "min_odds": 1.8116041144000459,
+        "won": false
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "2-1",
+    "verified_at": "2026-11-29T05:57:58.127323+00:00"
   },
   "560664": {
     "timestamp": "2026-11-28T19:39:35.545875+00:00",
