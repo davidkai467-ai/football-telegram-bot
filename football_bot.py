@@ -50,7 +50,7 @@ except ImportError:
 # SETTINGS
 # =============================================================================
 
-MODEL_VERSION = "v5-2026-11"
+MODEL_VERSION = "v5.1-2026-11"
 
 TARGET_COMPETITIONS = [
     "PL",   # Premier League
@@ -84,9 +84,9 @@ HISTORY_DAYS = 365
 HALF_LIFE_DAYS = 180      # how fast old matches lose weight
 RIDGE = 1.0               # shrinks teams with little data toward the league average (backtest: 1.0 beat 3.0 and 8.0)
 MAX_GOALS = 7
-DISPERSION = 0.2
+DISPERSION = 0.1
 RHO = -0.11
-GOAL_SCALE = 1.0          # multiplies both teams' expected goals (backtest checks whether goals run low)
+GOAL_SCALE = 1.08         # multiplies both teams' expected goals: backtest showed goals ran about 8% low
 
 # --- Data quality gates: below these the match is logged but never alerted ---
 MIN_LEAGUE_MATCHES = 20   # finished matches in the competition before kickoff
