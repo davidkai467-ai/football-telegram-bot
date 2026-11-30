@@ -1142,7 +1142,7 @@
   },
   "555103": {
     "timestamp": "2026-11-25T01:48:11.518756+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "SC Corinthians Paulista",
     "away": "Grêmio FBPA",
     "league": "Campeonato Brasileiro Série A",
@@ -1157,10 +1157,13 @@
         "edge": 0.05572385091944604,
         "raw_edge": 0.15921100262698878,
         "ev": null,
-        "min_odds": 2.2216369089257895
+        "min_odds": 2.2216369089257895,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "3-1",
+    "verified_at": "2026-11-30T05:24:59.272926+00:00"
   },
   "560653": {
     "timestamp": "2026-11-25T01:48:11.999550+00:00",
@@ -1449,7 +1452,7 @@
   },
   "558511": {
     "timestamp": "2026-11-26T01:22:30.605335+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Como 1907",
     "away": "Juventus FC",
     "league": "Serie A",
@@ -1464,10 +1467,13 @@
         "edge": 0.050093704257263616,
         "raw_edge": 0.14312486930646745,
         "ev": 0.09640346310774417,
-        "min_odds": 1.982208259211261
+        "min_odds": 1.982208259211261,
+        "won": false
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "3-0",
+    "verified_at": "2026-11-30T05:24:59.909345+00:00"
   },
   "558512": {
     "timestamp": "2026-11-26T01:22:30.888757+00:00",
@@ -1803,7 +1809,7 @@
   },
   "555106": {
     "timestamp": "2026-11-27T20:47:23.157539+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "SC Internacional",
     "away": "RB Bragantino",
     "league": "Campeonato Brasileiro Série A",
@@ -1818,7 +1824,8 @@
         "edge": 0.04106591964342565,
         "raw_edge": 0.11733119898121624,
         "ev": null,
-        "min_odds": 1.8274195441197507
+        "min_odds": 1.8274195441197507,
+        "won": false
       },
       {
         "key": "UNDER_2.5",
@@ -1829,14 +1836,17 @@
         "edge": 0.04031154990139013,
         "raw_edge": 0.11517585686111459,
         "ev": 0.03637919418233482,
-        "min_odds": 2.0870739321494467
+        "min_odds": 2.0870739321494467,
+        "won": true
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "1-0",
+    "verified_at": "2026-11-30T05:25:00.723266+00:00"
   },
   "555100": {
     "timestamp": "2026-11-27T20:47:23.555406+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "CA Mineiro",
     "away": "CR Vasco da Gama",
     "league": "Campeonato Brasileiro Série A",
@@ -1851,10 +1861,13 @@
         "edge": 0.03990529868631265,
         "raw_edge": 0.11401513910375027,
         "ev": 0.06134824856856347,
-        "min_odds": 1.9991553223568834
+        "min_odds": 1.9991553223568834,
+        "won": true
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "0-2",
+    "verified_at": "2026-11-30T05:25:01.260075+00:00"
   },
   "559620": {
     "timestamp": "2026-11-27T20:47:23.933782+00:00",
