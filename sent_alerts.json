@@ -1737,7 +1737,7 @@
   },
   "564763": {
     "timestamp": "2026-11-27T07:04:32.437256+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "RCD Espanyol de Barcelona",
     "away": "Getafe CF",
     "league": "Primera Division",
@@ -1752,10 +1752,13 @@
         "edge": 0.04359091416031291,
         "raw_edge": 0.1245454690294655,
         "ev": 0.04468906970516384,
-        "min_odds": 1.587362257430349
+        "min_odds": 1.587362257430349,
+        "won": true
       }
     ],
-    "best_pick": "UNDER_2.5"
+    "best_pick": "UNDER_2.5",
+    "score": "0-0",
+    "verified_at": "2026-12-01T08:16:10.796314+00:00"
   },
   "560655": {
     "timestamp": "2026-11-27T07:04:32.813953+00:00",
@@ -2121,5 +2124,115 @@
       }
     ],
     "best_pick": "UNDER_2.5"
+  },
+  "560662": {
+    "timestamp": "2026-12-01T08:17:14.998081+00:00",
+    "status": "SENT",
+    "home": "Tottenham Hotspur FC",
+    "away": "Fulham FC",
+    "league": "Premier League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.5971436942411597,
+        "prob": 0.5011123505150437,
+        "mkt_prob": 0.44940316543175046,
+        "odds": null,
+        "edge": 0.051709185083293197,
+        "raw_edge": 0.1477405288094092,
+        "ev": null,
+        "min_odds": 2.055427288793352
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "561982": {
+    "timestamp": "2026-12-01T08:17:15.300682+00:00",
+    "status": "SENT",
+    "home": "Wolverhampton Wanderers FC",
+    "away": "Southampton FC",
+    "league": "Championship",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.35157207382942895,
+        "prob": 0.2652845528747499,
+        "mkt_prob": 0.21882204159146118,
+        "odds": 4.6,
+        "edge": 0.04646251128328871,
+        "raw_edge": 0.13275003223796777,
+        "ev": 0.22030894322384942,
+        "min_odds": 3.882623352315199
+      }
+    ],
+    "best_pick": "AWAY"
+  },
+  "565883": {
+    "timestamp": "2026-12-01T08:17:15.591136+00:00",
+    "status": "SENT",
+    "home": "FC Augsburg",
+    "away": "1. FC Köln",
+    "league": "Bundesliga",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.5889594504054281,
+        "prob": 0.5046241961573599,
+        "mkt_prob": 0.4592129054084001,
+        "odds": 2.15,
+        "edge": 0.045411290748959776,
+        "raw_edge": 0.12974654499702798,
+        "ev": 0.08494202173832366,
+        "min_odds": 2.0411228947071915
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "565881": {
+    "timestamp": "2026-12-01T08:17:15.895437+00:00",
+    "status": "SENT",
+    "home": "SC Freiburg",
+    "away": "TSG 1899 Hoffenheim",
+    "league": "Bundesliga",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.6271569234987285,
+        "prob": 0.5510272342446311,
+        "mkt_prob": 0.510034324646271,
+        "odds": 1.95,
+        "edge": 0.040992909598360106,
+        "raw_edge": 0.11712259885245757,
+        "ev": 0.07450310677703054,
+        "min_odds": 1.8692361030248585
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "555115": {
+    "timestamp": "2026-12-01T08:17:16.179446+00:00",
+    "status": "SENT",
+    "home": "Grêmio FBPA",
+    "away": "Mirassol FC",
+    "league": "Campeonato Brasileiro Série A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.5972253209461317,
+        "prob": 0.521743164310261,
+        "mkt_prob": 0.48109892612171523,
+        "odds": null,
+        "edge": 0.04064423818854579,
+        "raw_edge": 0.11612639482441645,
+        "ev": null,
+        "min_odds": 1.974151403328205
+      }
+    ],
+    "best_pick": "X2"
   }
 }
