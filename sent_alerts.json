@@ -2234,5 +2234,115 @@
       }
     ],
     "best_pick": "X2"
+  },
+  "561981": {
+    "timestamp": "2026-12-02T09:53:26.959477+00:00",
+    "status": "SENT",
+    "home": "Charlton Athletic FC",
+    "away": "Birmingham City FC",
+    "league": "Championship",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.35465226086889334,
+        "prob": 0.28071630885364857,
+        "mkt_prob": 0.24090464238390136,
+        "odds": 4.2,
+        "edge": 0.03981166646974721,
+        "raw_edge": 0.11374761848499199,
+        "ev": 0.17900849718532408,
+        "min_odds": 3.6691847517024403
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "565879": {
+    "timestamp": "2026-12-02T09:53:27.358283+00:00",
+    "status": "SENT",
+    "home": "RB Leipzig",
+    "away": "1. FSV Mainz 05",
+    "league": "Bundesliga",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.7200105472334434,
+        "prob": 0.6522438449942862,
+        "mkt_prob": 0.6157540822501247,
+        "odds": 1.58,
+        "edge": 0.03648976274416149,
+        "raw_edge": 0.10425646498331864,
+        "ev": 0.030545275090972268,
+        "min_odds": 1.579164001170487
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "555119": {
+    "timestamp": "2026-12-02T09:53:27.770692+00:00",
+    "status": "SENT",
+    "home": "CR Vasco da Gama",
+    "away": "EC Vitória",
+    "league": "Campeonato Brasileiro Série A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.4539335301488498,
+        "prob": 0.3885739056684827,
+        "mkt_prob": 0.35338026171751585,
+        "odds": null,
+        "edge": 0.03519364395096686,
+        "raw_edge": 0.10055326843133394,
+        "ev": null,
+        "min_odds": 2.6507183961003262
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "561988": {
+    "timestamp": "2026-12-02T09:53:28.178910+00:00",
+    "status": "SENT",
+    "home": "Middlesbrough FC",
+    "away": "Derby County FC",
+    "league": "Championship",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.347425767345366,
+        "prob": 0.2821389203785799,
+        "mkt_prob": 0.24698446431954124,
+        "odds": null,
+        "edge": 0.03515445605903866,
+        "raw_edge": 0.10044130302582477,
+        "ev": null,
+        "min_odds": 3.6506838497075287
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "558505": {
+    "timestamp": "2026-12-02T09:53:28.562425+00:00",
+    "status": "SENT",
+    "home": "AC Milan",
+    "away": "Parma Calcio 1913",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.3221390385380178,
+        "prob": 0.2568583210367311,
+        "mkt_prob": 0.22170716545911523,
+        "odds": null,
+        "edge": 0.03515115557761589,
+        "raw_edge": 0.10043187307890256,
+        "ev": null,
+        "min_odds": 4.00999273001052
+      }
+    ],
+    "best_pick": "X2"
   }
 }
