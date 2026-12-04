@@ -2146,7 +2146,7 @@
   },
   "560662": {
     "timestamp": "2026-12-01T08:17:14.998081+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Tottenham Hotspur FC",
     "away": "Fulham FC",
     "league": "Premier League",
@@ -2161,10 +2161,13 @@
         "edge": 0.051709185083293197,
         "raw_edge": 0.1477405288094092,
         "ev": null,
-        "min_odds": 2.055427288793352
+        "min_odds": 2.055427288793352,
+        "won": true
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "1-1",
+    "verified_at": "2026-12-04T09:26:08.443282+00:00"
   },
   "561982": {
     "timestamp": "2026-12-01T08:17:15.300682+00:00",
@@ -2479,5 +2482,115 @@
       }
     ],
     "best_pick": "X2"
+  },
+  "575418": {
+    "timestamp": "2026-12-04T09:27:18.704946+00:00",
+    "status": "SENT",
+    "home": "SSC Napoli",
+    "away": "Club Brugge KV",
+    "league": "UEFA Champions League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.595191605083842,
+        "prob": 0.5109010169878972,
+        "mkt_prob": 0.46551377724392706,
+        "odds": null,
+        "edge": 0.04538723974397019,
+        "raw_edge": 0.12967782783991488,
+        "ev": null,
+        "min_odds": 2.016046094549856
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "575415": {
+    "timestamp": "2026-12-04T09:27:19.016483+00:00",
+    "status": "SENT",
+    "home": "FC Barcelona",
+    "away": "Manchester City FC",
+    "league": "UEFA Champions League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "1X",
+        "raw_prob": 0.8559184478560237,
+        "prob": 0.7721489635659786,
+        "mkt_prob": 0.7270423181790312,
+        "odds": null,
+        "edge": 0.04510664538694742,
+        "raw_edge": 0.12887612967699247,
+        "ev": null,
+        "min_odds": 1.3339394969115808
+      }
+    ],
+    "best_pick": "1X"
+  },
+  "559609": {
+    "timestamp": "2026-12-04T09:27:19.359978+00:00",
+    "status": "SENT",
+    "home": "Toulouse FC",
+    "away": "Paris Saint-Germain FC",
+    "league": "Ligue 1",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "1X",
+        "raw_prob": 0.4532198729965858,
+        "prob": 0.37488403107911683,
+        "mkt_prob": 0.3327031931235567,
+        "odds": null,
+        "edge": 0.04218083795556016,
+        "raw_edge": 0.12051667987302911,
+        "ev": null,
+        "min_odds": 2.7475163373460023
+      }
+    ],
+    "best_pick": "1X"
+  },
+  "560679": {
+    "timestamp": "2026-12-04T09:27:19.738918+00:00",
+    "status": "SENT",
+    "home": "Aston Villa FC",
+    "away": "Crystal Palace FC",
+    "league": "Premier League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.6597284301747539,
+        "prob": 0.599869908751854,
+        "mkt_prob": 0.5676383972164464,
+        "odds": 1.74,
+        "edge": 0.0322315115354076,
+        "raw_edge": 0.09209003295830753,
+        "ev": 0.04377364122822591,
+        "min_odds": 1.7170389529008303
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "564768": {
+    "timestamp": "2026-12-04T09:27:20.080715+00:00",
+    "status": "SENT",
+    "home": "CA Osasuna",
+    "away": "Elche CF",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.3557929232621278,
+        "prob": 0.2972672545497666,
+        "mkt_prob": 0.26575343293541825,
+        "odds": 3.95,
+        "edge": 0.03151382161434835,
+        "raw_edge": 0.09003949032670955,
+        "ev": 0.17420565547157807,
+        "min_odds": 3.4648955922172178
+      }
+    ],
+    "best_pick": "AWAY"
   }
 }
