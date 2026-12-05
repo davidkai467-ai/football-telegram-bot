@@ -2529,7 +2529,7 @@
   },
   "559609": {
     "timestamp": "2026-12-04T09:27:19.359978+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Toulouse FC",
     "away": "Paris Saint-Germain FC",
     "league": "Ligue 1",
@@ -2544,10 +2544,13 @@
         "edge": 0.04218083795556016,
         "raw_edge": 0.12051667987302911,
         "ev": null,
-        "min_odds": 2.7475163373460023
+        "min_odds": 2.7475163373460023,
+        "won": false
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "0-2",
+    "verified_at": "2026-12-05T05:27:46.046315+00:00"
   },
   "560679": {
     "timestamp": "2026-12-04T09:27:19.738918+00:00",
