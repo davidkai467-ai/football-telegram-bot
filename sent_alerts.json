@@ -2331,7 +2331,7 @@
   },
   "561988": {
     "timestamp": "2026-12-02T09:53:28.178910+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Middlesbrough FC",
     "away": "Derby County FC",
     "league": "Championship",
@@ -2346,10 +2346,13 @@
         "edge": 0.03515445605903866,
         "raw_edge": 0.10044130302582477,
         "ev": null,
-        "min_odds": 3.6506838497075287
+        "min_odds": 3.6506838497075287,
+        "won": true
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "1-1",
+    "verified_at": "2026-12-05T14:59:03.940516+00:00"
   },
   "558505": {
     "timestamp": "2026-12-02T09:53:28.562425+00:00",
