@@ -2735,5 +2735,71 @@
       }
     ],
     "best_pick": "1X"
+  },
+  "561994": {
+    "timestamp": "2026-12-06T05:03:05.697055+00:00",
+    "status": "SENT",
+    "home": "Swansea City AFC",
+    "away": "Bolton Wanderers FC",
+    "league": "Championship",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.6588982674913605,
+        "prob": 0.585667249857339,
+        "mkt_prob": 0.5462351634390197,
+        "odds": 1.77,
+        "edge": 0.0394320864183193,
+        "raw_edge": 0.11266310405234081,
+        "ev": 0.03663103224749009,
+        "min_odds": 1.7586778162017678
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "564775": {
+    "timestamp": "2026-12-06T05:03:06.080776+00:00",
+    "status": "SENT",
+    "home": "Athletic Club",
+    "away": "Real Madrid CF",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "1X",
+        "raw_prob": 0.48108157157976134,
+        "prob": 0.417267068208991,
+        "mkt_prob": 0.38290541254780697,
+        "odds": null,
+        "edge": 0.03436165566118404,
+        "raw_edge": 0.09817615903195437,
+        "ev": null,
+        "min_odds": 2.4684430631465926
+      }
+    ],
+    "best_pick": "1X"
+  },
+  "575290": {
+    "timestamp": "2026-12-06T05:03:06.456398+00:00",
+    "status": "SENT",
+    "home": "PSV",
+    "away": "Club Atlético de Madrid",
+    "league": "UEFA Champions League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.8080092839078495,
+        "prob": 0.7495505457341324,
+        "mkt_prob": 0.7180727636405924,
+        "odds": null,
+        "edge": 0.03147778209354002,
+        "raw_edge": 0.08993652026725718,
+        "ev": null,
+        "min_odds": 1.3741568275308065
+      }
+    ],
+    "best_pick": "X2"
   }
 }
