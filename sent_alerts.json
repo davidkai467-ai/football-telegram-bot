@@ -2371,7 +2371,7 @@
   },
   "558505": {
     "timestamp": "2026-12-02T09:53:28.562425+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "AC Milan",
     "away": "Parma Calcio 1913",
     "league": "Serie A",
@@ -2386,10 +2386,13 @@
         "edge": 0.03515115557761589,
         "raw_edge": 0.10043187307890256,
         "ev": null,
-        "min_odds": 4.00999273001052
+        "min_odds": 4.00999273001052,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "1-0",
+    "verified_at": "2026-12-06T23:46:43.161400+00:00"
   },
   "558506": {
     "timestamp": "2026-12-03T14:15:44.157675+00:00",
@@ -2490,7 +2493,7 @@
   },
   "564771": {
     "timestamp": "2026-12-03T14:15:49.868407+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Club Atlético de Madrid",
     "away": "Real Betis Balompié",
     "league": "Primera Division",
@@ -2505,10 +2508,13 @@
         "edge": 0.03566646856615541,
         "raw_edge": 0.10190419590330124,
         "ev": null,
-        "min_odds": 2.2699021932481553
+        "min_odds": 2.2699021932481553,
+        "won": true
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "5-6",
+    "verified_at": "2026-12-06T23:46:43.906115+00:00"
   },
   "575418": {
     "timestamp": "2026-12-04T09:27:18.704946+00:00",
@@ -2775,7 +2781,8 @@
         "edge": 0.03436165566118404,
         "raw_edge": 0.09817615903195437,
         "ev": null,
-        "min_odds": 2.4684430631465926
+        "min_odds": 2.4684430631465926,
+        "won": true
       }
     ],
     "best_pick": "1X"
