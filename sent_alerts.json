@@ -2612,7 +2612,7 @@
   },
   "564768": {
     "timestamp": "2026-12-04T09:27:20.080715+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "CA Osasuna",
     "away": "Elche CF",
     "league": "Primera Division",
@@ -2627,10 +2627,13 @@
         "edge": 0.03151382161434835,
         "raw_edge": 0.09003949032670955,
         "ev": 0.17420565547157807,
-        "min_odds": 3.4648955922172178
+        "min_odds": 3.4648955922172178,
+        "won": false
       }
     ],
-    "best_pick": "AWAY"
+    "best_pick": "AWAY",
+    "score": "2-0",
+    "verified_at": "2026-12-07T05:27:49.845812+00:00"
   },
   "561989": {
     "timestamp": "2026-12-05T23:41:12.819620+00:00",
@@ -2766,7 +2769,7 @@
   },
   "564775": {
     "timestamp": "2026-12-06T05:03:06.080776+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Athletic Club",
     "away": "Real Madrid CF",
     "league": "Primera Division",
@@ -2785,7 +2788,9 @@
         "won": true
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "1-1",
+    "verified_at": "2026-12-07T05:28:51.352680+00:00"
   },
   "575290": {
     "timestamp": "2026-12-06T05:03:06.456398+00:00",
@@ -2808,5 +2813,93 @@
       }
     ],
     "best_pick": "X2"
+  },
+  "565888": {
+    "timestamp": "2026-12-07T05:28:55.964510+00:00",
+    "status": "SENT",
+    "home": "Hamburger SV",
+    "away": "FC Schalke 04",
+    "league": "Bundesliga",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.5621055550953099,
+        "prob": 0.46544406781463954,
+        "mkt_prob": 0.4133955746635094,
+        "odds": 2.42,
+        "edge": 0.05204849315113014,
+        "raw_edge": 0.1487099804318005,
+        "ev": 0.12637464411142774,
+        "min_odds": 2.212940439516337
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "558503": {
+    "timestamp": "2026-12-07T05:28:56.272096+00:00",
+    "status": "SENT",
+    "home": "ACF Fiorentina",
+    "away": "Cagliari Calcio",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.5882290356427964,
+        "prob": 0.49266549523749925,
+        "mkt_prob": 0.44120820425003154,
+        "odds": null,
+        "edge": 0.05145729098746771,
+        "raw_edge": 0.14702083139276484,
+        "ev": null,
+        "min_odds": 2.0906680292344566
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "558491": {
+    "timestamp": "2026-12-07T05:28:56.550712+00:00",
+    "status": "SENT",
+    "home": "Udinese Calcio",
+    "away": "Frosinone Calcio",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.5525844365870729,
+        "prob": 0.48384038305289245,
+        "mkt_prob": 0.4468243542267953,
+        "odds": 2.24,
+        "edge": 0.03701602882609717,
+        "raw_edge": 0.10576008236027762,
+        "ev": 0.0838024580384793,
+        "min_odds": 2.1288012246952164
+      }
+    ],
+    "best_pick": "AWAY"
+  },
+  "564783": {
+    "timestamp": "2026-12-07T05:28:56.832326+00:00",
+    "status": "SENT",
+    "home": "Elche CF",
+    "away": "Sevilla FC",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.38551216279865785,
+        "prob": 0.32482867025605433,
+        "mkt_prob": 0.2921529435023448,
+        "odds": 3.45,
+        "edge": 0.032675726753709555,
+        "raw_edge": 0.09335921929631308,
+        "ev": 0.12065891238338744,
+        "min_odds": 3.1709023688951987
+      }
+    ],
+    "best_pick": "HOME"
   }
 }
