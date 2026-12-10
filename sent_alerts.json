@@ -2671,7 +2671,7 @@
   },
   "561998": {
     "timestamp": "2026-12-05T23:41:13.296363+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Preston North End FC",
     "away": "Portsmouth FC",
     "league": "Championship",
@@ -2686,14 +2686,17 @@
         "edge": 0.049225849474373584,
         "raw_edge": 0.1406452842124959,
         "ev": null,
-        "min_odds": 1.5699203657032454
+        "min_odds": 1.5699203657032454,
+        "won": false
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "0-1",
+    "verified_at": "2026-12-10T12:17:34.091199+00:00"
   },
   "562000": {
     "timestamp": "2026-12-05T23:41:13.789974+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Derby County FC",
     "away": "Bristol City FC",
     "league": "Championship",
@@ -2708,10 +2711,13 @@
         "edge": 0.04384941579955404,
         "raw_edge": 0.12528404514158298,
         "ev": 0.16201395846489786,
-        "min_odds": 2.614856713093251
+        "min_odds": 2.614856713093251,
+        "won": true
       }
     ],
-    "best_pick": "HOME"
+    "best_pick": "HOME",
+    "score": "3-0",
+    "verified_at": "2026-12-10T12:17:35.745999+00:00"
   },
   "561997": {
     "timestamp": "2026-12-05T23:41:14.284144+00:00",
@@ -2730,7 +2736,8 @@
         "edge": 0.043604436396440516,
         "raw_edge": 0.12458410398983011,
         "ev": null,
-        "min_odds": 1.2395058410693947
+        "min_odds": 1.2395058410693947,
+        "won": true
       }
     ],
     "best_pick": "1X"
@@ -2812,7 +2819,7 @@
   },
   "575290": {
     "timestamp": "2026-12-06T05:03:06.456398+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "PSV",
     "away": "Club Atlético de Madrid",
     "league": "UEFA Champions League",
@@ -2827,10 +2834,13 @@
         "edge": 0.03147778209354002,
         "raw_edge": 0.08993652026725718,
         "ev": null,
-        "min_odds": 1.3741568275308065
+        "min_odds": 1.3741568275308065,
+        "won": true
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "1-1",
+    "verified_at": "2026-12-10T12:17:36.735714+00:00"
   },
   "565888": {
     "timestamp": "2026-12-07T05:28:55.964510+00:00",
@@ -3142,5 +3152,115 @@
       }
     ],
     "best_pick": "X2"
+  },
+  "562012": {
+    "timestamp": "2026-12-10T12:18:43.555470+00:00",
+    "status": "SENT",
+    "home": "Cardiff City FC",
+    "away": "Southampton FC",
+    "league": "Championship",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.8143786251951856,
+        "prob": 0.7197895035999846,
+        "mkt_prob": 0.6688568996641071,
+        "odds": null,
+        "edge": 0.05093260393587751,
+        "raw_edge": 0.14552172553107845,
+        "ev": null,
+        "min_odds": 1.4309739095228757
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "559601": {
+    "timestamp": "2026-12-10T12:18:44.009777+00:00",
+    "status": "SENT",
+    "home": "FC Lorient",
+    "away": "Lille OSC",
+    "league": "Ligue 1",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "1X",
+        "raw_prob": 0.7476338344278145,
+        "prob": 0.6619875321997329,
+        "mkt_prob": 0.6158702925384583,
+        "odds": null,
+        "edge": 0.04611723966127468,
+        "raw_edge": 0.13176354188935624,
+        "ev": null,
+        "min_odds": 1.555920542154911
+      }
+    ],
+    "best_pick": "1X"
+  },
+  "560690": {
+    "timestamp": "2026-12-10T12:18:44.569776+00:00",
+    "status": "SENT",
+    "home": "Liverpool FC",
+    "away": "Leeds United FC",
+    "league": "Premier League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.3345303753074972,
+        "prob": 0.2641778113634241,
+        "mkt_prob": 0.22629566154738476,
+        "odds": 4.52,
+        "edge": 0.03788214981603935,
+        "raw_edge": 0.10823471376011243,
+        "ev": 0.19408370736267688,
+        "min_odds": 3.898889140931862
+      }
+    ],
+    "best_pick": "AWAY"
+  },
+  "560688": {
+    "timestamp": "2026-12-10T12:18:45.023069+00:00",
+    "status": "SENT",
+    "home": "Arsenal FC",
+    "away": "AFC Bournemouth",
+    "league": "Premier League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.5139275900063166,
+        "prob": 0.444013663603947,
+        "mkt_prob": 0.4063677032334403,
+        "odds": null,
+        "edge": 0.037645960370506715,
+        "raw_edge": 0.10755988677287631,
+        "ev": null,
+        "min_odds": 2.3197484321535278
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "565885": {
+    "timestamp": "2026-12-10T12:18:45.456299+00:00",
+    "status": "SENT",
+    "home": "SV Werder Bremen",
+    "away": "Bayer 04 Leverkusen",
+    "league": "Bundesliga",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.3589138158812445,
+        "prob": 0.2924141870116957,
+        "mkt_prob": 0.2566066945434771,
+        "odds": 3.95,
+        "edge": 0.03580749246821857,
+        "raw_edge": 0.10230712133776737,
+        "ev": 0.15503603869619798,
+        "min_odds": 3.5224009153796736
+      }
+    ],
+    "best_pick": "HOME"
   }
 }
