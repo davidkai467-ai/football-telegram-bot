@@ -2721,7 +2721,7 @@
   },
   "561997": {
     "timestamp": "2026-12-05T23:41:14.284144+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Southampton FC",
     "away": "Burnley FC",
     "league": "Championship",
@@ -2740,7 +2740,9 @@
         "won": true
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "1-1",
+    "verified_at": "2026-12-11T08:47:49.603472+00:00"
   },
   "561991": {
     "timestamp": "2026-12-05T23:41:14.769582+00:00",
