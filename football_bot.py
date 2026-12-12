@@ -20,6 +20,7 @@ Usage:
   python football_bot.py --backtest   # replay model on recent past matches
   python football_bot.py --report     # live results from the logs
   python football_bot.py --oddscheck  # model vs real closing odds on past matches
+  python football_bot.py --xgcheck    # does adding xG data help? (top-5 leagues)
 
 Environment variables:
   FOOTBALL_DATA_API_KEY   required (football-data.org)
@@ -35,6 +36,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 import time
 import unicodedata
@@ -88,6 +90,7 @@ RIDGE = 1.0               # shrinks teams with little data toward the league ave
 MAX_GOALS = 7
 DISPERSION = 0.1
 RHO = -0.11
+XG_WEIGHT = 0.0           # 0 = fit on goals only; >0 mixes in Understat xG (top-5 leagues). Test with --xgcheck first.
 GOAL_SCALE = 1.08         # multiplies both teams' expected goals: backtest showed goals ran about 8% low
 
 # --- Data quality gates: below these the match is logged but never alerted ---
@@ -347,7 +350,7 @@ def get_fatigue_multiplier(rest_days):
     return 1.00, 1.00
 
 
-def fit_strengths(history, as_of, half_life=None, ridge=None):
+def fit_strengths(history, as_of, half_life=None, ridge=None, xg_weight=None):
     """
     Fit a whole league at once (Poisson regression with time decay):
         log(home goals) = base + home_advantage + attack[home] + defence[away]
@@ -358,6 +361,7 @@ def fit_strengths(history, as_of, half_life=None, ridge=None):
     """
     half_life = HALF_LIFE_DAYS if half_life is None else half_life
     ridge = RIDGE if ridge is None else ridge
+    xg_weight = XG_WEIGHT if xg_weight is None else xg_weight
 
     usable = [m for m in history if m["_kickoff"] < as_of]
     if len(usable) < MIN_LEAGUE_MATCHES:
@@ -371,8 +375,14 @@ def fit_strengths(history, as_of, half_life=None, ridge=None):
 
     home_idx = np.array([index[m["homeTeam"]["id"]] for m in usable])
     away_idx = np.array([index[m["awayTeam"]["id"]] for m in usable])
-    home_goals = np.array([m["_home_goals"] for m in usable], dtype=float)
-    away_goals = np.array([m["_away_goals"] for m in usable], dtype=float)
+    def target(m, xg_key, goal_key):
+        goals = float(m[goal_key])
+        if xg_weight > 0 and xg_key in m:
+            return (1.0 - xg_weight) * goals + xg_weight * m[xg_key]
+        return goals
+
+    home_goals = np.array([target(m, "_home_xg", "_home_goals") for m in usable], dtype=float)
+    away_goals = np.array([target(m, "_away_xg", "_away_goals") for m in usable], dtype=float)
     age_days = np.array([(as_of - m["_kickoff"]).total_seconds() / 86400.0 for m in usable])
     weights = 0.5 ** (np.maximum(age_days, 0.0) / half_life)
 
@@ -1213,6 +1223,86 @@ def run_report():
 
 
 # =============================================================================
+# XG (expected goals) from Understat: top-5 leagues only
+# =============================================================================
+
+UNDERSTAT_LEAGUES = {"PL": "EPL", "PD": "La_liga", "BL1": "Bundesliga", "SA": "Serie_A", "FL1": "Ligue_1"}
+UNDERSTAT_SEASONS = [2025, 2026]
+
+
+def fetch_understat_matches(code):
+    """Finished matches with xG for one league, from Understat (unofficial, so it can break)."""
+    league = UNDERSTAT_LEAGUES.get(code)
+    rows = []
+    if not league:
+        return rows
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; football-bot)", "X-Requested-With": "XMLHttpRequest"}
+    for season in UNDERSTAT_SEASONS:
+        dates = None
+        try:
+            res = requests.get(f"https://understat.com/getLeagueData/{league}/{season}", headers=headers, timeout=30)
+            if res.status_code == 200:
+                dates = res.json().get("dates")
+        except Exception as exc:
+            print(f"  Understat {code} {season} (data endpoint): {exc}")
+        if dates is None:
+            try:
+                res = requests.get(f"https://understat.com/league/{league}/{season}", headers=headers, timeout=30)
+                found = re.search(r"datesData\s*=\s*JSON\.parse\('(.*?)'\)", res.text)
+                if found:
+                    dates = json.loads(found.group(1).encode("utf-8").decode("unicode_escape"))
+            except Exception as exc:
+                print(f"  Understat {code} {season} (page): {exc}")
+        if dates is None:
+            print(f"  Understat {code} {season}: no data")
+            continue
+        for d in dates:
+            if not d.get("isResult"):
+                continue
+            try:
+                rows.append({
+                    "date": datetime.strptime(d["datetime"][:10], "%Y-%m-%d").date(),
+                    "home": d["h"]["title"], "away": d["a"]["title"],
+                    "hg": int(d["goals"]["h"]), "ag": int(d["goals"]["a"]),
+                    "hxg": float(d["xG"]["h"]), "axg": float(d["xG"]["a"]),
+                })
+            except (KeyError, ValueError, TypeError):
+                continue
+    return rows
+
+
+def attach_xg(histories):
+    """Add _home_xg / _away_xg to history matches that can be matched to an Understat row."""
+    coverage = {}
+    for code, history in histories.items():
+        rows = fetch_understat_matches(code)
+        if not rows:
+            continue
+        by_date = {}
+        for r in rows:
+            by_date.setdefault(r["date"], []).append(r)
+        matched = 0
+        for m in history:
+            day = m["_kickoff"].date()
+            home, away = m["homeTeam"].get("name", ""), m["awayTeam"].get("name", "")
+            best, best_score = None, 0.0
+            for offset in (-1, 0, 1):
+                for r in by_date.get(day + timedelta(days=offset), []):
+                    sim_h, sim_a = name_similarity(home, r["home"]), name_similarity(away, r["away"])
+                    score = (sim_h + sim_a) / 2.0
+                    same_score = r["hg"] == m["_home_goals"] and r["ag"] == m["_away_goals"]
+                    needed = 0.5 if same_score else 0.8
+                    if min(sim_h, sim_a) >= 0.4 and score >= needed and score > best_score:
+                        best, best_score = r, score
+            if best:
+                m["_home_xg"], m["_away_xg"] = best["hxg"], best["axg"]
+                matched += 1
+        coverage[code] = (matched, len(history), len(rows))
+        print(f"  {code}: xG attached to {matched} of {len(history)} matches ({len(rows)} Understat rows)")
+    return coverage
+
+
+# =============================================================================
 # ODDS CHECK: the model against real historical bookmaker odds (football-data.co.uk)
 # =============================================================================
 
@@ -1266,7 +1356,7 @@ def fetch_historical_odds(code):
     return rows
 
 
-def collect_test_predictions(histories, all_history):
+def collect_test_predictions(histories, all_history, xg_weight=None):
     """Predictions for the second half of each league, made with the live settings and no look-ahead."""
     out = []
     for code, history in histories.items():
@@ -1279,7 +1369,7 @@ def collect_test_predictions(histories, all_history):
         for m in test:
             week = int((m["_kickoff"] - cutoff).total_seconds() // (7 * 86400))
             if week not in fit_cache:
-                fit_cache[week] = fit_strengths(history, cutoff + timedelta(days=7 * week))
+                fit_cache[week] = fit_strengths(history, cutoff + timedelta(days=7 * week), xg_weight=xg_weight)
             pred = predict_match(
                 fit_cache[week], all_history,
                 m["homeTeam"].get("name", ""), m["awayTeam"].get("name", ""),
@@ -1304,43 +1394,37 @@ def match_odds_row(rows_by_date, match):
     return best_row if best_score >= 0.65 else None
 
 
-def run_oddscheck(histories, all_history):
-    """Compare the model with real closing odds on past matches, and replay the bot's pick rule."""
-    print("ODDS CHECK: model vs real closing odds from football-data.co.uk")
-    predictions = collect_test_predictions(histories, all_history)
-    if not predictions:
-        print("No predictions to check.")
-        return
-
-    odds_rows = {}
-    for code in sorted({c for c, _, _ in predictions}):
+def load_odds_by_date(codes):
+    out = {}
+    for code in sorted(codes):
         rows = fetch_historical_odds(code)
         by_date = {}
         for row in rows:
             d = parse_csv_date(row.get("Date"))
             if d:
                 by_date.setdefault(d, []).append(row)
-        odds_rows[code] = by_date
+        out[code] = by_date
         print(f"  {code}: {len(rows)} odds rows downloaded")
+    return out
 
+
+def build_odds_samples(predictions, odds_by_date):
+    """Pair each prediction with its real closing odds: (match, probs, no-vig market probs, best odds)."""
     samples = []
     for code, m, probs in predictions:
-        row = match_odds_row(odds_rows.get(code, {}), m)
+        row = match_odds_row(odds_by_date.get(code, {}), m)
         if not row:
             continue
         market = read_odds_triplet(row, MARKET_ODDS_COLUMNS)
         best = read_odds_triplet(row, BEST_ODDS_COLUMNS)
-        if not market or not best:
-            continue
-        samples.append((m, probs, remove_vig(market), best))
+        if market and best:
+            samples.append((m, probs, remove_vig(market), best))
+    return samples
 
-    total = len(predictions)
+
+def score_against_market(samples):
+    """Returns (model log loss, market log loss, best blend weight, all blend log losses)."""
     n = len(samples)
-    print(f"Matched {n} of {total} test matches with closing odds")
-    if n < 50:
-        print("Too few matches to say anything (team names or columns may not match).")
-        return
-
     model_ll = market_ll = 0.0
     blend_ll = {w: 0.0 for w in (0.0, 0.25, 0.35, 0.5, 0.75, 1.0)}
     for m, probs, mkt, best in samples:
@@ -1350,14 +1434,12 @@ def run_oddscheck(histories, all_history):
         market_ll += log_loss_multiclass(mkt, idx)
         for w in blend_ll:
             blend_ll[w] += log_loss_multiclass([w * a + (1 - w) * b for a, b in zip(vec, mkt)], idx)
+    best_w = min(blend_ll, key=blend_ll.get)
+    return model_ll / n, market_ll / n, best_w, {w: v / n for w, v in blend_ll.items()}
 
-    print(f"\n1X2 log loss (lower is better): model {model_ll / n:.4f} | market {market_ll / n:.4f}")
-    print(f"Gap to the market: {(model_ll - market_ll) / n:+.4f}")
-    print("Blend, w = weight on the model:")
-    for w, value in blend_ll.items():
-        print(f"  w = {w:.2f}: {value / n:.4f}")
 
-    # Replay the bot's pick rule on these matches, using the best closing price available
+def replay_pick_rule(samples):
+    """The bot's pick rule on past matches with real closing prices. Returns (priced profits, unpriced picks)."""
     priced, unpriced = [], []
     for m, probs, mkt, best in samples:
         hg, ag = m["_home_goals"], m["_away_goals"]
@@ -1374,7 +1456,33 @@ def run_oddscheck(histories, all_history):
                 priced.append((pick["odds"] - 1.0) if won else -1.0)
             else:
                 unpriced.append((won, pick["mkt_prob"], pick["prob"]))
+    return priced, unpriced
 
+
+def run_oddscheck(histories, all_history):
+    """Compare the model with real closing odds on past matches, and replay the bot's pick rule."""
+    print("ODDS CHECK: model vs real closing odds from football-data.co.uk")
+    predictions = collect_test_predictions(histories, all_history)
+    if not predictions:
+        print("No predictions to check.")
+        return
+
+    odds_by_date = load_odds_by_date({c for c, _, _ in predictions})
+    samples = build_odds_samples(predictions, odds_by_date)
+    total, n = len(predictions), len(samples)
+    print(f"Matched {n} of {total} test matches with closing odds")
+    if n < 50:
+        print("Too few matches to say anything (team names or columns may not match).")
+        return
+
+    model_ll, market_ll, best_w, blend = score_against_market(samples)
+    print(f"\n1X2 log loss (lower is better): model {model_ll:.4f} | market {market_ll:.4f}")
+    print(f"Gap to the market: {model_ll - market_ll:+.4f}")
+    print("Blend, w = weight on the model:")
+    for w, value in blend.items():
+        print(f"  w = {w:.2f}: {value:.4f}")
+
+    priced, unpriced = replay_pick_rule(samples)
     print("\nBOT PICK RULE REPLAYED ON THESE MATCHES (closing odds, best price across bookmakers)")
     if priced:
         mean = sum(priced) / len(priced)
@@ -1391,6 +1499,34 @@ def run_oddscheck(histories, all_history):
         "\nIf the model's log loss is clearly above the market's and no blend weight beats w = 0,\n"
         "the model adds nothing over the bookmakers on this data. Closing odds are the hardest\n"
         "test, so a positive ROI with a standard error larger than the ROI is still just noise."
+    )
+
+
+def run_xgcheck(histories, all_history):
+    """Does training on a mix of goals and xG close the gap to the bookmakers? (top-5 leagues)"""
+    print("XG CHECK: does adding Understat xG close the gap to the bookmakers?")
+    coverage = attach_xg(histories)
+    codes = [c for c, (matched, total, _) in coverage.items() if total and matched >= 0.5 * total]
+    if not codes:
+        print("No xG data could be attached (Understat may have blocked the request or changed its format).")
+        return
+    subset = {c: histories[c] for c in codes}
+    odds_by_date = load_odds_by_date(codes)
+    print(f"Leagues used: {', '.join(codes)}. xG weight 0 = goals only, 1 = xG only.")
+    print(f"{'xG weight':>10}{'n':>6}{'model LL':>10}{'market LL':>11}{'gap':>9}{'best w':>8}{'pick ROI':>10}")
+    for alpha in (0.0, 0.5, 1.0):
+        predictions = collect_test_predictions(subset, all_history, xg_weight=alpha)
+        samples = build_odds_samples(predictions, odds_by_date)
+        if len(samples) < 50:
+            print(f"{alpha:>10}  too few matches ({len(samples)})")
+            continue
+        model_ll, market_ll, best_w, _ = score_against_market(samples)
+        priced, _ = replay_pick_rule(samples)
+        roi = f"{sum(priced) / len(priced) * 100:+.1f}%" if priced else "n/a"
+        print(f"{alpha:>10}{len(samples):>6}{model_ll:>10.4f}{market_ll:>11.4f}{model_ll - market_ll:>+9.4f}{best_w:>8.2f}{roi:>10}")
+    print(
+        "\nIf the gap shrinks clearly as the xG weight rises (about 0.01 or more) and a blend\n"
+        "weight above 0 starts to win, xG is adding information. If not, it is not worth using."
     )
 
 
@@ -1422,6 +1558,16 @@ def run_and_send(func, *args):
     send_long_telegram(text)
 
 
+def run_and_send_safe(func, *args):
+    """Like run_and_send, but a crash is reported to Telegram instead of disappearing in the log."""
+    try:
+        run_and_send(func, *args)
+    except Exception as exc:
+        message = f"{func.__name__} FAILED: {type(exc).__name__}: {exc}"
+        print(message)
+        send_telegram_message(esc(message[:3500]))
+
+
 def build_histories():
     print("Fetching competition histories...")
     histories = {code: fetch_competition_history(code) for code in TARGET_COMPETITIONS}
@@ -1442,12 +1588,19 @@ def main():
     if mode == "--backtest":
         histories, all_history = build_histories()
         run_and_send(run_backtest, histories, all_history)
-        run_and_send(run_oddscheck, histories, all_history)  # also compare with real bookmaker odds
+        send_telegram_message("Backtest done. Now running the ODDS CHECK and XG CHECK (about 3 more minutes)...")
+        run_and_send_safe(run_oddscheck, histories, all_history)  # also compare with real bookmaker odds
+        run_and_send_safe(run_xgcheck, histories, all_history)    # and test whether xG helps
+        return
+
+    if mode == "--xgcheck":
+        histories, all_history = build_histories()
+        run_and_send_safe(run_xgcheck, histories, all_history)
         return
 
     if mode == "--oddscheck":
         histories, all_history = build_histories()
-        run_and_send(run_oddscheck, histories, all_history)
+        run_and_send_safe(run_oddscheck, histories, all_history)
         return
 
     if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
@@ -1457,6 +1610,11 @@ def main():
         print("WARNING: ODDS_API_KEY not set. Predictions are logged but no value picks can be made.")
 
     histories, all_history = build_histories()
+    if XG_WEIGHT > 0:
+        try:
+            attach_xg(histories)
+        except Exception as exc:
+            print(f"xG could not be attached, using goals only: {exc}")
     results_by_id = {
         str(m["id"]): (m["_home_goals"], m["_away_goals"]) for m in all_history
     }
