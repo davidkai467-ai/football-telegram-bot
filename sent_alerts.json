@@ -2943,7 +2943,7 @@
   },
   "565884": {
     "timestamp": "2026-12-08T06:01:25.638692+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "SC Paderborn 07",
     "away": "SV 07 Elversberg",
     "league": "Bundesliga",
@@ -2958,14 +2958,17 @@
         "edge": 0.04962844744107231,
         "raw_edge": 0.1417955641173495,
         "ev": 0.1208365776662006,
-        "min_odds": 2.205495474770447
+        "min_odds": 2.205495474770447,
+        "won": false
       }
     ],
-    "best_pick": "HOME"
+    "best_pick": "HOME",
+    "score": "1-4",
+    "verified_at": "2026-12-12T21:22:30.372039+00:00"
   },
   "562010": {
     "timestamp": "2026-12-08T06:01:26.162028+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Sheffield United FC",
     "away": "Burnley FC",
     "league": "Championship",
@@ -2980,14 +2983,17 @@
         "edge": 0.04606116229322044,
         "raw_edge": 0.1316033208377727,
         "ev": null,
-        "min_odds": 1.3182386399551058
+        "min_odds": 1.3182386399551058,
+        "won": true
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "3-0",
+    "verified_at": "2026-12-12T21:22:30.940355+00:00"
   },
   "559596": {
     "timestamp": "2026-12-08T06:01:26.712907+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Paris Saint-Germain FC",
     "away": "Paris FC",
     "league": "Ligue 1",
@@ -3002,14 +3008,17 @@
         "edge": 0.0419190643063897,
         "raw_edge": 0.11976875516111346,
         "ev": null,
-        "min_odds": 2.689613381019026
+        "min_odds": 2.689613381019026,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "2-0",
+    "verified_at": "2026-12-12T21:22:31.438277+00:00"
   },
   "558494": {
     "timestamp": "2026-12-08T06:01:27.235659+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Cagliari Calcio",
     "away": "Venezia FC",
     "league": "Serie A",
@@ -3024,14 +3033,17 @@
         "edge": 0.038616368334010054,
         "raw_edge": 0.1103324809543147,
         "ev": null,
-        "min_odds": 1.4622090013622135
+        "min_odds": 1.4622090013622135,
+        "won": true
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "0-0",
+    "verified_at": "2026-12-12T21:22:31.967438+00:00"
   },
   "562009": {
     "timestamp": "2026-12-08T06:01:27.743115+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Portsmouth FC",
     "away": "Birmingham City FC",
     "league": "Championship",
@@ -3046,10 +3058,13 @@
         "edge": 0.03679963762761207,
         "raw_edge": 0.10514182179317744,
         "ev": null,
-        "min_odds": 1.6248082013605152
+        "min_odds": 1.6248082013605152,
+        "won": false
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "0-1",
+    "verified_at": "2026-12-12T21:22:32.475932+00:00"
   },
   "562007": {
     "timestamp": "2026-12-09T03:13:17.160827+00:00",
@@ -3075,7 +3090,7 @@
   },
   "565890": {
     "timestamp": "2026-12-09T03:13:17.644517+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "1. FC Köln",
     "away": "RB Leipzig",
     "league": "Bundesliga",
@@ -3090,10 +3105,13 @@
         "edge": 0.04081144167568129,
         "raw_edge": 0.11660411907337498,
         "ev": null,
-        "min_odds": 1.9379111394736854
+        "min_odds": 1.9379111394736854,
+        "won": true
       }
     ],
-    "best_pick": "1X"
+    "best_pick": "1X",
+    "score": "4-1",
+    "verified_at": "2026-12-12T21:22:33.178048+00:00"
   },
   "560687": {
     "timestamp": "2026-12-09T03:13:18.130225+00:00",
@@ -3119,7 +3137,7 @@
   },
   "564784": {
     "timestamp": "2026-12-09T03:13:18.636174+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Villarreal CF",
     "away": "Rayo Vallecano de Madrid",
     "league": "Primera Division",
@@ -3134,10 +3152,13 @@
         "edge": 0.03642658289942169,
         "raw_edge": 0.10407595114120483,
         "ev": null,
-        "min_odds": 2.2224367053739904
+        "min_odds": 2.2224367053739904,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "2-0",
+    "verified_at": "2026-12-12T21:22:33.876285+00:00"
   },
   "564787": {
     "timestamp": "2026-12-09T03:13:19.123376+00:00",
@@ -3163,7 +3184,7 @@
   },
   "562012": {
     "timestamp": "2026-12-10T12:18:43.555470+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Cardiff City FC",
     "away": "Southampton FC",
     "league": "Championship",
@@ -3178,10 +3199,13 @@
         "edge": 0.05093260393587751,
         "raw_edge": 0.14552172553107845,
         "ev": null,
-        "min_odds": 1.4309739095228757
+        "min_odds": 1.4309739095228757,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "4-1",
+    "verified_at": "2026-12-12T21:23:04.948231+00:00"
   },
   "559601": {
     "timestamp": "2026-12-10T12:18:44.009777+00:00",
@@ -3207,7 +3231,7 @@
   },
   "560690": {
     "timestamp": "2026-12-10T12:18:44.569776+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Liverpool FC",
     "away": "Leeds United FC",
     "league": "Premier League",
@@ -3222,10 +3246,13 @@
         "edge": 0.03788214981603935,
         "raw_edge": 0.10823471376011243,
         "ev": 0.19408370736267688,
-        "min_odds": 3.898889140931862
+        "min_odds": 3.898889140931862,
+        "won": false
       }
     ],
-    "best_pick": "AWAY"
+    "best_pick": "AWAY",
+    "score": "0-0",
+    "verified_at": "2026-12-12T21:23:36.067564+00:00"
   },
   "560688": {
     "timestamp": "2026-12-10T12:18:45.023069+00:00",
@@ -3270,5 +3297,93 @@
       }
     ],
     "best_pick": "HOME"
+  },
+  "564780": {
+    "timestamp": "2026-12-12T21:23:40.030766+00:00",
+    "status": "SENT",
+    "home": "Real Madrid CF",
+    "away": "CA Osasuna",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.2641829700703736,
+        "prob": 0.19001847534854574,
+        "mkt_prob": 0.15008374742140768,
+        "odds": null,
+        "edge": 0.039934727927138064,
+        "raw_edge": 0.11409922264896594,
+        "ev": null,
+        "min_odds": 5.420525546848531
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "564781": {
+    "timestamp": "2026-12-12T21:23:40.538196+00:00",
+    "status": "SENT",
+    "home": "RC Deportivo La Coruña",
+    "away": "Athletic Club",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.378251740990809,
+        "prob": 0.3182472730754945,
+        "mkt_prob": 0.2859371749672483,
+        "odds": 3.55,
+        "edge": 0.0323100981082462,
+        "raw_edge": 0.0923145660235607,
+        "ev": 0.12977781941800548,
+        "min_odds": 3.236477064033362
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "565891": {
+    "timestamp": "2026-12-12T21:23:41.111730+00:00",
+    "status": "SENT",
+    "home": "TSG 1899 Hoffenheim",
+    "away": "FC Bayern München",
+    "league": "Bundesliga",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.6112318737831941,
+        "prob": 0.5526066428002937,
+        "mkt_prob": 0.5210392107325781,
+        "odds": 1.93,
+        "edge": 0.03156743206771562,
+        "raw_edge": 0.09019266305061602,
+        "ev": 0.06653082060456672,
+        "min_odds": 1.8638936274463702
+      }
+    ],
+    "best_pick": "AWAY"
+  },
+  "558489": {
+    "timestamp": "2026-12-12T21:23:41.630083+00:00",
+    "status": "SENT",
+    "home": "SSC Napoli",
+    "away": "AC Milan",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.6746748768350748,
+        "prob": 0.6187244745069593,
+        "mkt_prob": 0.5885973347918203,
+        "odds": null,
+        "edge": 0.03012713971513903,
+        "raw_edge": 0.08607754204325446,
+        "ev": null,
+        "min_odds": 1.6647151396763031
+      }
+    ],
+    "best_pick": "X2"
   }
 }
