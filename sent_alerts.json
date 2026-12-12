@@ -2893,7 +2893,7 @@
   },
   "558491": {
     "timestamp": "2026-12-07T05:28:56.550712+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Udinese Calcio",
     "away": "Frosinone Calcio",
     "league": "Serie A",
@@ -2908,14 +2908,17 @@
         "edge": 0.03701602882609717,
         "raw_edge": 0.10576008236027762,
         "ev": 0.0838024580384793,
-        "min_odds": 2.1288012246952164
+        "min_odds": 2.1288012246952164,
+        "won": true
       }
     ],
-    "best_pick": "AWAY"
+    "best_pick": "AWAY",
+    "score": "2-3",
+    "verified_at": "2026-12-12T04:54:11.479538+00:00"
   },
   "564783": {
     "timestamp": "2026-12-07T05:28:56.832326+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Elche CF",
     "away": "Sevilla FC",
     "league": "Primera Division",
@@ -2930,10 +2933,13 @@
         "edge": 0.032675726753709555,
         "raw_edge": 0.09335921929631308,
         "ev": 0.12065891238338744,
-        "min_odds": 3.1709023688951987
+        "min_odds": 3.1709023688951987,
+        "won": false
       }
     ],
-    "best_pick": "HOME"
+    "best_pick": "HOME",
+    "score": "0-0",
+    "verified_at": "2026-12-12T04:54:11.789085+00:00"
   },
   "565884": {
     "timestamp": "2026-12-08T06:01:25.638692+00:00",
