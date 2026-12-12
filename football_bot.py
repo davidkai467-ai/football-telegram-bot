@@ -1442,6 +1442,7 @@ def main():
     if mode == "--backtest":
         histories, all_history = build_histories()
         run_and_send(run_backtest, histories, all_history)
+        run_and_send(run_oddscheck, histories, all_history)  # also compare with real bookmaker odds
         return
 
     if mode == "--oddscheck":
