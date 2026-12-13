@@ -2846,7 +2846,7 @@
   },
   "565888": {
     "timestamp": "2026-12-07T05:28:55.964510+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Hamburger SV",
     "away": "FC Schalke 04",
     "league": "Bundesliga",
@@ -2861,10 +2861,13 @@
         "edge": 0.05204849315113014,
         "raw_edge": 0.1487099804318005,
         "ev": 0.12637464411142774,
-        "min_odds": 2.212940439516337
+        "min_odds": 2.212940439516337,
+        "won": false
       }
     ],
-    "best_pick": "HOME"
+    "best_pick": "HOME",
+    "score": "1-3",
+    "verified_at": "2026-12-13T10:59:24.168451+00:00"
   },
   "558503": {
     "timestamp": "2026-12-07T05:28:56.272096+00:00",
