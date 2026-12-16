@@ -3638,5 +3638,27 @@
       }
     ],
     "best_pick": "AWAY"
+  },
+  "564796": {
+    "timestamp": "2026-12-16T16:32:59.536715+00:00",
+    "status": "SENT",
+    "home": "RC Deportivo La Coruña",
+    "away": "Real Madrid CF",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "1X",
+        "raw_prob": 0.3433315117362753,
+        "prob": 0.2801859431999544,
+        "mkt_prob": 0.2461844832188585,
+        "odds": null,
+        "edge": 0.03400145998109588,
+        "raw_edge": 0.0971470285174168,
+        "ev": null,
+        "min_odds": 3.676130173543152
+      }
+    ],
+    "best_pick": "1X"
   }
 }
