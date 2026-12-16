@@ -3528,5 +3528,115 @@
       }
     ],
     "best_pick": "X2"
+  },
+  "565895": {
+    "timestamp": "2026-12-16T01:47:33.336944+00:00",
+    "status": "SENT",
+    "home": "SV 07 Elversberg",
+    "away": "Hamburger SV",
+    "league": "Bundesliga",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.66677165400977,
+        "prob": 0.5721126127353686,
+        "mkt_prob": 0.5211423597414601,
+        "odds": 1.88,
+        "edge": 0.05097025299390856,
+        "raw_edge": 0.14562929426830995,
+        "ev": 0.07557171194249301,
+        "min_odds": 1.8003448570647538
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "564789": {
+    "timestamp": "2026-12-16T01:47:33.771731+00:00",
+    "status": "SENT",
+    "home": "Getafe CF",
+    "away": "Levante UD",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.7191028642573135,
+        "prob": 0.6436998034412411,
+        "mkt_prob": 0.6030981553095098,
+        "odds": null,
+        "edge": 0.04060164813173128,
+        "raw_edge": 0.11600470894780368,
+        "ev": null,
+        "min_odds": 1.60012477010803
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "562024": {
+    "timestamp": "2026-12-16T01:47:34.221835+00:00",
+    "status": "SENT",
+    "home": "Watford FC",
+    "away": "Bolton Wanderers FC",
+    "league": "Championship",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.42685690103579216,
+        "prob": 0.36545099925190483,
+        "mkt_prob": 0.3323862829067347,
+        "odds": 2.98,
+        "edge": 0.03306471634517011,
+        "raw_edge": 0.09447061812905744,
+        "ev": 0.08904397777067641,
+        "min_odds": 2.8184353089975342
+      }
+    ],
+    "best_pick": "AWAY"
+  },
+  "562013": {
+    "timestamp": "2026-12-16T01:47:34.663526+00:00",
+    "status": "SENT",
+    "home": "Middlesbrough FC",
+    "away": "Portsmouth FC",
+    "league": "Championship",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.43486585604273964,
+        "prob": 0.37524157671615654,
+        "mkt_prob": 0.34313619554030417,
+        "odds": null,
+        "edge": 0.03210538117585238,
+        "raw_edge": 0.09172966050243547,
+        "ev": null,
+        "min_odds": 2.744898390561666
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "558484": {
+    "timestamp": "2026-12-16T01:47:35.099093+00:00",
+    "status": "SENT",
+    "home": "ACF Fiorentina",
+    "away": "Bologna FC 1909",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.38103733934534867,
+        "prob": 0.32476888383876873,
+        "mkt_prob": 0.29447048471984105,
+        "odds": 3.45,
+        "edge": 0.030298399118927677,
+        "raw_edge": 0.08656685462550762,
+        "ev": 0.1204526492437521,
+        "min_odds": 3.1714860975146335
+      }
+    ],
+    "best_pick": "AWAY"
   }
 }
