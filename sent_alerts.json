@@ -3421,7 +3421,7 @@
   },
   "562018": {
     "timestamp": "2026-12-15T00:00:43.231388+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Derby County FC",
     "away": "Lincoln City FC",
     "league": "Championship",
@@ -3436,10 +3436,13 @@
         "edge": 0.046037371061957266,
         "raw_edge": 0.13153534589130667,
         "ev": 0.08595592899779647,
-        "min_odds": 2.2573660077185087
+        "min_odds": 2.2573660077185087,
+        "won": false
       }
     ],
-    "best_pick": "HOME"
+    "best_pick": "HOME",
+    "score": "1-1",
+    "verified_at": "2026-12-19T20:45:34.834728+00:00"
   },
   "560695": {
     "timestamp": "2026-12-15T00:00:43.720343+00:00",
@@ -3468,7 +3471,7 @@
   },
   "564792": {
     "timestamp": "2026-12-15T00:00:44.206952+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "CA Osasuna",
     "away": "Villarreal CF",
     "league": "Primera Division",
@@ -3483,14 +3486,17 @@
         "edge": 0.03974508377870106,
         "raw_edge": 0.11355738222486017,
         "ev": 0.10062870923327427,
-        "min_odds": 2.292780461594477
+        "min_odds": 2.292780461594477,
+        "won": true
       }
     ],
-    "best_pick": "AWAY"
+    "best_pick": "AWAY",
+    "score": "1-3",
+    "verified_at": "2026-12-19T20:45:35.393254+00:00"
   },
   "562019": {
     "timestamp": "2026-12-15T00:00:44.747353+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Wrexham AFC",
     "away": "Queens Park Rangers FC",
     "league": "Championship",
@@ -3505,10 +3511,13 @@
         "edge": 0.03919659858678737,
         "raw_edge": 0.1119902816765353,
         "ev": 0.1027530226028961,
-        "min_odds": 2.4284676125203
+        "min_odds": 2.4284676125203,
+        "won": true
       }
     ],
-    "best_pick": "HOME"
+    "best_pick": "HOME",
+    "score": "2-1",
+    "verified_at": "2026-12-19T20:45:35.968996+00:00"
   },
   "558480": {
     "timestamp": "2026-12-15T00:00:45.273598+00:00",
@@ -3537,7 +3546,7 @@
   },
   "565895": {
     "timestamp": "2026-12-16T01:47:33.336944+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "SV 07 Elversberg",
     "away": "Hamburger SV",
     "league": "Bundesliga",
@@ -3552,10 +3561,13 @@
         "edge": 0.05097025299390856,
         "raw_edge": 0.14562929426830995,
         "ev": 0.07557171194249301,
-        "min_odds": 1.8003448570647538
+        "min_odds": 1.8003448570647538,
+        "won": false
       }
     ],
-    "best_pick": "HOME"
+    "best_pick": "HOME",
+    "score": "1-1",
+    "verified_at": "2026-12-19T20:45:37.239359+00:00"
   },
   "564789": {
     "timestamp": "2026-12-16T01:47:33.771731+00:00",
@@ -3606,7 +3618,7 @@
   },
   "562013": {
     "timestamp": "2026-12-16T01:47:34.663526+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Middlesbrough FC",
     "away": "Portsmouth FC",
     "league": "Championship",
@@ -3621,10 +3633,13 @@
         "edge": 0.03210538117585238,
         "raw_edge": 0.09172966050243547,
         "ev": null,
-        "min_odds": 2.744898390561666
+        "min_odds": 2.744898390561666,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "1-0",
+    "verified_at": "2026-12-19T20:45:37.995890+00:00"
   },
   "558484": {
     "timestamp": "2026-12-16T01:47:35.099093+00:00",
