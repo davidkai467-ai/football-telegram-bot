@@ -3443,7 +3443,7 @@
   },
   "560695": {
     "timestamp": "2026-12-15T00:00:43.720343+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Brentford FC",
     "away": "Newcastle United FC",
     "league": "Premier League",
@@ -3458,10 +3458,13 @@
         "edge": 0.044582289477109516,
         "raw_edge": 0.1273779699345987,
         "ev": 0.1024612831107592,
-        "min_odds": 1.924602734359092
+        "min_odds": 1.924602734359092,
+        "won": false
       }
     ],
-    "best_pick": "HOME"
+    "best_pick": "HOME",
+    "score": "1-4",
+    "verified_at": "2026-12-19T16:19:26.302710+00:00"
   },
   "564792": {
     "timestamp": "2026-12-15T00:00:44.206952+00:00",
@@ -3509,7 +3512,7 @@
   },
   "558480": {
     "timestamp": "2026-12-15T00:00:45.273598+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "US Sassuolo Calcio",
     "away": "Parma Calcio 1913",
     "league": "Serie A",
@@ -3524,10 +3527,13 @@
         "edge": 0.03308244124214421,
         "raw_edge": 0.09452126069184064,
         "ev": null,
-        "min_odds": 2.00582024753799
+        "min_odds": 2.00582024753799,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "4-1",
+    "verified_at": "2026-12-19T16:19:27.117994+00:00"
   },
   "565895": {
     "timestamp": "2026-12-16T01:47:33.336944+00:00",
@@ -3575,7 +3581,7 @@
   },
   "562024": {
     "timestamp": "2026-12-16T01:47:34.221835+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Watford FC",
     "away": "Bolton Wanderers FC",
     "league": "Championship",
@@ -3590,10 +3596,13 @@
         "edge": 0.03306471634517011,
         "raw_edge": 0.09447061812905744,
         "ev": 0.08904397777067641,
-        "min_odds": 2.8184353089975342
+        "min_odds": 2.8184353089975342,
+        "won": false
       }
     ],
-    "best_pick": "AWAY"
+    "best_pick": "AWAY",
+    "score": "3-2",
+    "verified_at": "2026-12-19T16:20:28.779726+00:00"
   },
   "562013": {
     "timestamp": "2026-12-16T01:47:34.663526+00:00",
