@@ -3643,7 +3643,7 @@
   },
   "558484": {
     "timestamp": "2026-12-16T01:47:35.099093+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "ACF Fiorentina",
     "away": "Bologna FC 1909",
     "league": "Serie A",
@@ -3658,10 +3658,13 @@
         "edge": 0.030298399118927677,
         "raw_edge": 0.08656685462550762,
         "ev": 0.1204526492437521,
-        "min_odds": 3.1714860975146335
+        "min_odds": 3.1714860975146335,
+        "won": true
       }
     ],
-    "best_pick": "AWAY"
+    "best_pick": "AWAY",
+    "score": "1-3",
+    "verified_at": "2026-12-20T16:35:31.078950+00:00"
   },
   "564796": {
     "timestamp": "2026-12-16T16:32:59.536715+00:00",
