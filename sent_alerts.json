@@ -3571,7 +3571,7 @@
   },
   "564789": {
     "timestamp": "2026-12-16T01:47:33.771731+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Getafe CF",
     "away": "Levante UD",
     "league": "Primera Division",
@@ -3586,10 +3586,13 @@
         "edge": 0.04060164813173128,
         "raw_edge": 0.11600470894780368,
         "ev": null,
-        "min_odds": 1.60012477010803
+        "min_odds": 1.60012477010803,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "1-0",
+    "verified_at": "2026-12-20T20:57:10.622510+00:00"
   },
   "562024": {
     "timestamp": "2026-12-16T01:47:34.221835+00:00",
