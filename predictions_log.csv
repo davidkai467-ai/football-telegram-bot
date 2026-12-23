@@ -382,3 +382,6 @@ logged_at,match_id,league,kickoff_utc,home,away,model_version,method,reliable,ho
 2026-12-22T05:17:06.804104+00:00,562036,Championship,2026-12-26T15:00:00Z,Charlton Athletic FC,Southampton FC,v5.1-2026-11,poisson-fit+rest,1,1.23,1.71,0.2723,0.2601,0.4676,0.7809,0.5473,0.6613,0.5559,,,,,,,
 2026-12-22T05:17:06.807020+00:00,560710,Premier League,2026-12-26T17:30:00Z,Hull City AFC,Liverpool FC,v5.1-2026-11,poisson-fit+rest,1,1.36,1.08,0.4148,0.2962,0.2889,0.6948,0.4336,0.7643,0.4749,,,,,,,
 2026-12-22T05:17:06.809937+00:00,560707,Premier League,2026-12-26T20:00:00Z,Newcastle United FC,Manchester City FC,v5.1-2026-11,poisson-fit+rest,1,1.54,1.78,0.3316,0.2449,0.4235,0.8312,0.6232,0.5832,0.623,,,,,,,
+2026-12-23T04:12:58.687251+00:00,560706,Premier League,2026-12-27T14:00:00Z,Coventry City FC,Chelsea FC,v5.1-2026-11,poisson-fit+rest,1,1.66,2.53,0.2577,0.1999,0.5424,0.9054,0.7557,0.4246,0.7083,,,,,,,
+2026-12-23T04:12:58.689847+00:00,560703,Premier League,2026-12-27T16:30:00Z,Manchester United FC,Nottingham Forest FC,v5.1-2026-11,poisson-fit+rest,1,1.6,1.58,0.3773,0.2532,0.3695,0.8145,0.5967,0.6115,0.6053,,,,,,,
+2026-12-23T04:12:58.692396+00:00,560704,Premier League,2026-12-27T19:00:00Z,Crystal Palace FC,Arsenal FC,v5.1-2026-11,poisson-fit+rest,1,0.99,2.6,0.1313,0.1866,0.6822,0.8528,0.6632,0.5371,0.5574,,,,,,,
