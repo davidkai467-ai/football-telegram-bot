@@ -457,3 +457,4 @@ logged_at,match_id,league,kickoff_utc,home,away,model_version,method,reliable,ho
 2026-12-30T04:21:26.491460+00:00,559585,Ligue 1,2027-01-03T19:45:00Z,Racing Club de Lens,Paris Saint-Germain FC,v5.1-2026-11,poisson-fit+rest,1,1.33,2.18,0.2338,0.223,0.5433,0.8499,0.6551,0.5473,0.6224,,,,,,,
 2026-12-30T04:21:26.492960+00:00,558477,Serie A,2027-01-03T19:45:00Z,Bologna FC 1909,Juventus FC,v5.1-2026-11,poisson-fit+rest,1,1.14,1.45,0.2898,0.2852,0.425,0.7236,0.4694,0.7337,0.5021,,,,,,,
 2026-12-30T04:21:26.494409+00:00,564804,Primera Division,2027-01-03T20:00:00Z,RC Celta de Vigo,RC Deportivo La Coruña,v5.1-2026-11,poisson-fit+rest,1,1.36,0.97,0.4387,0.3016,0.2598,0.6715,0.4065,0.7863,0.4478,,,,,,,
+2026-12-31T04:32:18.663917+00:00,564803,Primera Division,2027-01-04T20:00:00Z,Real Betis Balompié,Deportivo Alavés,v5.1-2026-11,poisson-fit+rest,1,1.98,1.48,0.4758,0.2344,0.2898,0.846,0.6478,0.5559,0.6346,,,,,,,
