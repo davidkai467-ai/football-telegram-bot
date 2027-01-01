@@ -3913,5 +3913,115 @@
       }
     ],
     "best_pick": "AWAY"
+  },
+  "564805": {
+    "timestamp": "2027-01-01T23:04:31.450035+00:00",
+    "status": "SENT",
+    "home": "RCD Espanyol de Barcelona",
+    "away": "FC Barcelona",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "1X",
+        "raw_prob": 0.28466241284787,
+        "prob": 0.2161329055020336,
+        "mkt_prob": 0.1792324015465832,
+        "odds": null,
+        "edge": 0.03690050395545039,
+        "raw_edge": 0.10543001130128682,
+        "ev": null,
+        "min_odds": 4.765586237817493
+      }
+    ],
+    "best_pick": "1X"
+  },
+  "564798": {
+    "timestamp": "2027-01-01T23:04:31.799061+00:00",
+    "status": "SENT",
+    "home": "Real Madrid CF",
+    "away": "Getafe CF",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.2237735369715387,
+        "prob": 0.15713172812207488,
+        "mkt_prob": 0.12124767720313279,
+        "odds": null,
+        "edge": 0.03588405091894209,
+        "raw_edge": 0.10252585976840592,
+        "ev": null,
+        "min_odds": 6.555009687157504
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "558462": {
+    "timestamp": "2027-01-01T23:04:32.160227+00:00",
+    "status": "SENT",
+    "home": "Venezia FC",
+    "away": "AS Roma",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.730247097029701,
+        "prob": 0.6642745072472934,
+        "mkt_prob": 0.6287508050567663,
+        "odds": 1.57,
+        "edge": 0.03552370219052714,
+        "raw_edge": 0.10149629197293475,
+        "ev": 0.0429109763782507,
+        "min_odds": 1.550563793676574
+      }
+    ],
+    "best_pick": "AWAY"
+  },
+  "558464": {
+    "timestamp": "2027-01-01T23:04:32.650026+00:00",
+    "status": "SENT",
+    "home": "AC Milan",
+    "away": "ACF Fiorentina",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "HOME",
+        "raw_prob": 0.6298661402640927,
+        "prob": 0.5691108594935892,
+        "mkt_prob": 0.5363964775402412,
+        "odds": 1.83,
+        "edge": 0.03271438195334797,
+        "raw_edge": 0.09346966272385149,
+        "ev": 0.041472872873268285,
+        "min_odds": 1.8098407064601139
+      }
+    ],
+    "best_pick": "HOME"
+  },
+  "560728": {
+    "timestamp": "2027-01-01T23:04:33.116157+00:00",
+    "status": "SENT",
+    "home": "Chelsea FC",
+    "away": "Newcastle United FC",
+    "league": "Premier League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.31834485360409476,
+        "prob": 0.25984877040211085,
+        "mkt_prob": 0.22835087944719645,
+        "odds": 4.6,
+        "edge": 0.0314978909549144,
+        "raw_edge": 0.0899939741568983,
+        "ev": 0.19530434384970974,
+        "min_odds": 3.963844040539793
+      }
+    ],
+    "best_pick": "AWAY"
   }
 }
