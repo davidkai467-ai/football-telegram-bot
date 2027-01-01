@@ -3803,5 +3803,115 @@
       }
     ],
     "best_pick": "AWAY"
+  },
+  "558478": {
+    "timestamp": "2027-01-01T14:16:51.075678+00:00",
+    "status": "SENT",
+    "home": "ACF Fiorentina",
+    "away": "SS Lazio",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.6043442713092025,
+        "prob": 0.5153527764813775,
+        "mkt_prob": 0.4674342792663947,
+        "odds": 2.16,
+        "edge": 0.04791849721498276,
+        "raw_edge": 0.13690999204280785,
+        "ev": 0.11316199719977527,
+        "min_odds": 1.998630932062553
+      }
+    ],
+    "best_pick": "AWAY"
+  },
+  "560732": {
+    "timestamp": "2027-01-01T14:16:51.405241+00:00",
+    "status": "SENT",
+    "home": "Arsenal FC",
+    "away": "Brentford FC",
+    "league": "Premier League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.5124125849959039,
+        "prob": 0.4303778547162851,
+        "mkt_prob": 0.38620530764264416,
+        "odds": null,
+        "edge": 0.04417254707364093,
+        "raw_edge": 0.12620727735325976,
+        "ev": null,
+        "min_odds": 2.393245815770422
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "558461": {
+    "timestamp": "2027-01-01T14:16:51.731790+00:00",
+    "status": "SENT",
+    "home": "Genoa CFC",
+    "away": "AC Monza",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.42667596630742344,
+        "prob": 0.349283406751336,
+        "mkt_prob": 0.30761049006728897,
+        "odds": 3.4,
+        "edge": 0.041672916684047046,
+        "raw_edge": 0.11906547624013447,
+        "ev": 0.18756358295454234,
+        "min_odds": 2.9488947373136565
+      }
+    ],
+    "best_pick": "AWAY"
+  },
+  "562054": {
+    "timestamp": "2027-01-01T14:16:52.042456+00:00",
+    "status": "SENT",
+    "home": "Birmingham City FC",
+    "away": "Portsmouth FC",
+    "league": "Championship",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.5459347478148068,
+        "prob": 0.4726965415734132,
+        "mkt_prob": 0.43326058436650894,
+        "odds": null,
+        "edge": 0.03943595720690424,
+        "raw_edge": 0.11267416344829784,
+        "ev": null,
+        "min_odds": 2.178987805943221
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "562052": {
+    "timestamp": "2027-01-01T14:16:52.362102+00:00",
+    "status": "SENT",
+    "home": "Burnley FC",
+    "away": "Sheffield United FC",
+    "league": "Championship",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.5104906951832754,
+        "prob": 0.44108889775110655,
+        "mkt_prob": 0.40371869913378483,
+        "odds": 2.48,
+        "edge": 0.037370198617321715,
+        "raw_edge": 0.10677199604949056,
+        "ev": 0.0939004664227443,
+        "min_odds": 2.3351301863444287
+      }
+    ],
+    "best_pick": "AWAY"
   }
 }
