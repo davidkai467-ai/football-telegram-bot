@@ -3762,7 +3762,7 @@
   },
   "562057": {
     "timestamp": "2027-01-01T04:47:54.884315+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Swansea City AFC",
     "away": "Charlton Athletic FC",
     "league": "Championship",
@@ -3777,10 +3777,13 @@
         "edge": 0.047312220296933105,
         "raw_edge": 0.1351777722769517,
         "ev": null,
-        "min_odds": 2.3458867050139043
+        "min_odds": 2.3458867050139043,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "3-1",
+    "verified_at": "2027-01-02T04:15:58.762504+00:00"
   },
   "564802": {
     "timestamp": "2027-01-01T04:47:55.328180+00:00",
@@ -3872,7 +3875,7 @@
   },
   "562054": {
     "timestamp": "2027-01-01T14:16:52.042456+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Birmingham City FC",
     "away": "Portsmouth FC",
     "league": "Championship",
@@ -3887,14 +3890,17 @@
         "edge": 0.03943595720690424,
         "raw_edge": 0.11267416344829784,
         "ev": null,
-        "min_odds": 2.178987805943221
+        "min_odds": 2.178987805943221,
+        "won": false
       }
     ],
-    "best_pick": "X2"
+    "best_pick": "X2",
+    "score": "2-1",
+    "verified_at": "2027-01-02T04:17:00.802577+00:00"
   },
   "562052": {
     "timestamp": "2027-01-01T14:16:52.362102+00:00",
-    "status": "SENT",
+    "status": "VERIFIED",
     "home": "Burnley FC",
     "away": "Sheffield United FC",
     "league": "Championship",
@@ -3909,10 +3915,13 @@
         "edge": 0.037370198617321715,
         "raw_edge": 0.10677199604949056,
         "ev": 0.0939004664227443,
-        "min_odds": 2.3351301863444287
+        "min_odds": 2.3351301863444287,
+        "won": false
       }
     ],
-    "best_pick": "AWAY"
+    "best_pick": "AWAY",
+    "score": "4-2",
+    "verified_at": "2027-01-02T04:17:01.331316+00:00"
   },
   "564805": {
     "timestamp": "2027-01-01T23:04:31.450035+00:00",
@@ -4023,5 +4032,93 @@
       }
     ],
     "best_pick": "AWAY"
+  },
+  "560733": {
+    "timestamp": "2027-01-02T04:17:05.910717+00:00",
+    "status": "SENT",
+    "home": "Leeds United FC",
+    "away": "Manchester City FC",
+    "league": "Premier League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "1X",
+        "raw_prob": 0.6918517816487195,
+        "prob": 0.6123208937405185,
+        "mkt_prob": 0.5694965694822564,
+        "odds": null,
+        "edge": 0.0428243242582621,
+        "raw_edge": 0.12235521216646317,
+        "ev": null,
+        "min_odds": 1.6821245371981057
+      }
+    ],
+    "best_pick": "1X"
+  },
+  "560738": {
+    "timestamp": "2027-01-02T04:17:06.444674+00:00",
+    "status": "SENT",
+    "home": "Everton FC",
+    "away": "Aston Villa FC",
+    "league": "Premier League",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "AWAY",
+        "raw_prob": 0.5246294894418024,
+        "prob": 0.45954395193419756,
+        "mkt_prob": 0.4244978932762564,
+        "odds": 2.37,
+        "edge": 0.03504605865794114,
+        "raw_edge": 0.10013159616554601,
+        "ev": 0.08911916608404824,
+        "min_odds": 2.241352531492976
+      }
+    ],
+    "best_pick": "AWAY"
+  },
+  "558468": {
+    "timestamp": "2027-01-02T04:17:06.970160+00:00",
+    "status": "SENT",
+    "home": "US Lecce",
+    "away": "Parma Calcio 1913",
+    "league": "Serie A",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.6264561729299886,
+        "prob": 0.5643087646004933,
+        "mkt_prob": 0.5308447754999959,
+        "odds": null,
+        "edge": 0.033463989100497415,
+        "raw_edge": 0.0956113974299927,
+        "ev": null,
+        "min_odds": 1.8252418970121729
+      }
+    ],
+    "best_pick": "X2"
+  },
+  "564803": {
+    "timestamp": "2027-01-02T04:17:07.502746+00:00",
+    "status": "SENT",
+    "home": "Real Betis Balompié",
+    "away": "Deportivo Alavés",
+    "league": "Primera Division",
+    "model_version": "v5.1-2026-11",
+    "picks": [
+      {
+        "key": "X2",
+        "raw_prob": 0.5242402446056983,
+        "prob": 0.46704784335775795,
+        "mkt_prob": 0.43625193499348247,
+        "odds": null,
+        "edge": 0.03079590836427548,
+        "raw_edge": 0.08798830961221582,
+        "ev": null,
+        "min_odds": 2.2053415183228275
+      }
+    ],
+    "best_pick": "X2"
   }
 }
